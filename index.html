@@ -1,0 +1,2576 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#162621">
+<meta name="description" content="您以前的学生给王喆老师的小机关：祝贺王老师入选济南市“新锐班主任”市级人选名单，新锐扬帆，育人逐光。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="语法课暂停：王老师的今日主角控制台">
+<meta property="og:description" content="您以前的学生给王喆老师的小机关：祝贺王老师入选济南市“新锐班主任”市级人选名单，新锐扬帆，育人逐光。">
+<meta property="og:url" content="https://cdn.statically.io/gh/s1747939363-ship-it/wangzhe-teacher/main/index.html">
+<meta property="og:image" content="https://cdn.statically.io/gh/s1747939363-ship-it/wangzhe-teacher/main/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23BC3B2C'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23FAF5EB' font-family='serif'%3E帆%3C/text%3E%3C/svg%3E">
+<title>语法课暂停：王老师的今日主角控制台</title>
+<style>
+:root {
+  color-scheme:dark;
+  --pine:#162621; --panel:#1F332C; --red:#BC3B2C; --gold:#CCA15E;
+  --paper:#FAF5EB; --chalk:#F2EDE2; --ink:#24262B; --sage:#8EA098;
+  --serif:"Songti SC","Noto Serif SC",STSong,Georgia,serif;
+  --latin:Georgia,"Times New Roman",serif;
+  --mono:SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.45,.64,1);
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+html,body { margin:0; width:100%; height:100%; overflow:hidden }
+body {
+  background:#101c18; color:var(--chalk);
+  font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-tap-highlight-color:transparent;
+}
+button,input { font:inherit }
+button {
+  min-height:44px; border:0; padding:0; color:inherit; background:none; cursor:pointer;
+  touch-action:manipulation;
+}
+button:disabled { cursor:default }
+:focus-visible { outline:2px solid #e0b775; outline-offset:3px }
+h1,h2,h3,p,blockquote { margin:0 }
+h1,h2,h3 { font-family:var(--serif) }
+svg { display:block; width:100%; height:auto }
+.vault { position:absolute; width:0; height:0; overflow:hidden }
+#device {
+  position:relative; isolation:isolate; width:min(100%,430px); margin:auto;
+  height:100vh; height:100dvh; overflow:hidden; display:grid; grid-template-rows:auto minmax(0,1fr);
+  background:radial-gradient(ellipse at 50% 3%,#31493b73,transparent 66%),
+    repeating-linear-gradient(0deg,#ffffff02 0 1px,transparent 1px 4px),var(--pine);
+  touch-action:manipulation; user-select:none; -webkit-user-select:none;
+}
+#dust { position:absolute; z-index:7; inset:0; width:100%; height:100%; pointer-events:none }
+.topbar {
+  position:relative; z-index:9; display:flex; align-items:center; gap:7px;
+  padding:calc(4px + env(safe-area-inset-top)) 13px 4px;
+  background:#162621ee; border-bottom:1px solid #cca15e41;
+}
+.meter { display:flex; flex:1; align-items:center; gap:9px; margin-right:7px; min-width:0 }
+.meter output { color:#e0c89e; font:11px var(--mono); white-space:nowrap }
+#steps { flex:1; display:grid; grid-template-columns:repeat(8,1fr); gap:3px }
+#steps i { height:3px; border-radius:4px; background:#8ea09845 }
+#steps .done { background:#aa8d62 }
+#steps .now { background:#edd09a; box-shadow:0 0 8px #cca15eae }
+.chip { min-width:44px; padding:0 5px; color:#f5e4c0; font-size:12px }
+.chip span {
+  display:grid; height:31px; padding:0 7px; place-items:center;
+  border:1px solid #cca15e62; border-radius:24px; background:#243a31;
+}
+#sound[aria-pressed="false"] span { color:#ded9cc; border-color:#8ea09874; background:#26312d }
+#stage { position:relative; min-height:0 }
+.screen {
+  position:absolute; inset:0; overflow:auto; overflow-x:hidden; overscroll-behavior:contain;
+  scrollbar-width:thin; scrollbar-color:#997e55 transparent;
+  padding:12px 15px calc(16px + env(safe-area-inset-bottom)); outline:none;
+}
+.screen.enter { animation:enter .55s var(--ease) both }
+@keyframes enter { from{opacity:0;translate:0 10px} }
+.head { margin-bottom:9px }
+.kicker { color:#e4c594; font:11px/1.5 var(--mono); letter-spacing:.035em }
+.heading { margin:4px 0; font-size:clamp(20px,6.2vw,27px); line-height:1.26 }
+.sub,.micro { color:#c9d1c6; font-size:12px }
+.micro { font-size:10.5px }
+.main-action,.quiet-action {
+  display:block; width:100%; padding:8px 10px; border:1px solid #cfa572a6; border-radius:9px;
+  text-align:center; font-weight:650; box-shadow:inset 0 1px #ffffff20,0 5px 14px #0b171444;
+}
+.main-action { background:linear-gradient(#bc4736,#943126); color:#fff6e6 }
+.quiet-action { background:linear-gradient(#324b3e,#243a31); color:#f5e2bc }
+.plain-link { color:#f4dec0; text-decoration:underline; text-underline-offset:4px }
+.metal {
+  border:1px solid #b28a56; border-radius:13px; background:linear-gradient(139deg,#354f40,#21382e 40%,var(--panel));
+  box-shadow:inset 0 0 0 3px #13251f,inset 0 0 0 4px #bd9a6268,0 10px 26px #0e1a1677;
+}
+.bubble {
+  position:absolute; z-index:12; bottom:calc(18px + env(safe-area-inset-bottom)); inset-inline:14px;
+  padding:10px 13px; border:1px solid #d3a971; border-radius:11px; color:#342219; background:#fff2d9;
+  box-shadow:0 8px 28px #0b151369; pointer-events:none; font-size:13px;
+}
+.bubble.pop { animation:enter .23s var(--ease) both }
+.overlay {
+  position:absolute; z-index:15; inset:0; display:grid; place-items:center; padding:18px;
+  background:#111e18ba; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+}
+.confirm {
+  width:100%; padding:19px 16px 15px; border:1px solid #cba66e95; border-radius:15px;
+  background:#304438ed; box-shadow:0 14px 34px #0006;
+}
+.confirm h2 { font-size:21px; margin-bottom:8px }
+.confirm p { margin-bottom:13px; line-height:1.7 }
+.confirm button+button { margin-top:8px }
+
+.envelope-layout { min-height:100%; display:grid; grid-template-rows:1fr auto; gap:8px; align-items:center }
+.envelope-center { position:relative; padding:14px 7px }
+.envelope {
+  position:relative; isolation:isolate; padding:24px 16px 103px; transform:rotate(-3deg);
+  border:1px solid #decaab; border-radius:8px; background:#F6F0E4; color:#262f28;
+  box-shadow:0 20px 38px #09130eb8,inset 0 0 0 4px #fff9ec;
+  transition:transform .62s var(--ease),opacity .55s;
+}
+.grain { position:absolute; inset:0; width:100%; height:100%; z-index:-1; opacity:.18; pointer-events:none }
+.envelope .fold { position:absolute; z-index:-1; bottom:0; left:0; width:100%; height:46%; border-radius:0 0 8px 8px }
+.envelope .date { font:10px/1.65 var(--mono); color:#5f5443 }
+.envelope h1 { margin:14px 0 5px; font-size:clamp(26px,7.8vw,37px); line-height:1.15; color:#243930 }
+.envelope .edition { font:italic 13px/1.45 var(--latin); color:#64523c }
+.note {
+  position:relative; margin:17px 2px 8px 7px; padding:13px 11px 12px 16px;
+  transform:rotate(1.5deg); color:#4d4031; background:#fffaf0; border:1px solid #dfd2bb;
+  box-shadow:2px 4px 8px #62452d22; font-size:13px; line-height:1.7;
+}
+.clip { position:absolute; left:-14px; bottom:-16px; width:30px; height:58px; transform:rotate(16deg) }
+.seal {
+  --pull:0; position:absolute; z-index:2; left:-6px; right:-6px; bottom:29px; height:62px;
+  touch-action:none; color:#fff5e3; isolation:isolate;
+}
+.seal .half { position:absolute; inset:0; filter:drop-shadow(0 4px 3px #5e261844); transition:transform .25s var(--spring),opacity .3s }
+.seal svg { width:100%; height:100% }
+.seal .half:first-child { clip-path:polygon(0 0,52% 0,50% 20%,53% 37%,50% 54%,53% 71%,50% 88%,52% 100%,0 100%) }
+.seal .half:nth-child(2) {
+  clip-path:polygon(52% 0,100% 0,100% 100%,52% 100%,50% 88%,53% 71%,50% 54%,53% 37%,50% 20%);
+  transform:translateX(calc(var(--pull)*116px)) rotate(calc(var(--pull)*9deg));
+}
+.seal-text { position:relative; font:700 15px var(--serif); letter-spacing:.07em }
+.under-board {
+  position:absolute; inset:25px 15px; display:grid; place-items:center; color:#d7b987;
+  opacity:0; transform:translateY(14px); transition:.58s var(--ease);
+}
+.under-board svg { width:53%; max-height:134px }
+.opening .under-board { opacity:1; transform:none }
+.opening .envelope { transform:perspective(600px) rotateX(-38deg) translateY(-46px) rotate(-6deg); opacity:0 }
+.opening .seal .half:nth-child(2) { transform:translate(155px,25px) rotate(18deg); opacity:0 }
+.envelope-foot { text-align:center }
+.envelope-foot p { color:#b8c2b7; font-size:11px }
+
+.gauge { position:relative; padding:9px 13px 10px; margin-bottom:9px }
+.gauge svg { max-height:195px }
+.gauge .readout { position:absolute; inset:auto 0 35px; text-align:center; font:700 15px var(--mono); color:#49382b }
+#needle { transform:rotate(var(--angle,78deg)); transform-origin:180px 151px; transition:transform .65s var(--spring) }
+.instrument-label { text-align:center; color:#f2dfbe; font:13px var(--latin) }
+.switch-bank { display:grid; gap:6px; margin-top:8px }
+.switch-row {
+  width:100%; display:grid; grid-template-columns:minmax(0,1fr) 58px; gap:8px; min-height:54px;
+  align-items:center; text-align:left; padding:6px 9px; border:1px solid #88724683; border-radius:8px;
+  background:#1f342b; box-shadow:inset 0 1px #e2c48e20;
+}
+.switch-row strong { display:block; font:600 12px var(--latin); color:#f2d8ae }
+.switch-row small { font-size:11px; color:#f0ece1 }
+.hardware {
+  --lamp:#db7053; position:relative; height:38px; padding-right:4px; text-align:right; border-radius:9px;
+  color:#f9edd4; font:9px/36px var(--mono); border:1px solid #101d16;
+  background:linear-gradient(135deg,#181e18,#544938,#171e18); box-shadow:inset 0 2px 5px #0008;
+}
+.hardware::before {
+  content:""; position:absolute; left:6px; top:7px; width:7px; height:7px;
+  border-radius:50%; background:var(--lamp); box-shadow:0 0 8px var(--lamp);
+}
+.hardware::after {
+  content:""; position:absolute; left:8px; top:6px; width:21px; height:12px; border-radius:5px;
+  background:linear-gradient(#fff0c9,#b6915b 48%,#725137 53%,#bc9d6d);
+  transform:translate(5px,-2px) rotate(-19deg); transition:transform .25s var(--spring); box-shadow:0 2px 4px #000;
+}
+.switch-row[aria-pressed="false"] .hardware { --lamp:#a4cd97 }
+.switch-row[aria-pressed="false"] .hardware::after { transform:translate(5px,16px) rotate(16deg) }
+.slot { height:7px; margin:9px 13px 0; border-radius:8px; background:#0b1611; border:1px solid #a68251a0 }
+.receipt {
+  margin:0 18px 7px; padding:7px 10px 10px; font-size:12px; line-height:1.5; background:#f5ead6; color:#503a2a;
+  clip-path:polygon(0 0,100% 0,100% 100%,95% 95%,90% 100%,85% 95%,80% 100%,75% 95%,70% 100%,65% 95%,60% 100%,55% 95%,50% 100%,45% 95%,40% 100%,35% 95%,30% 100%,25% 95%,20% 100%,15% 95%,10% 100%,5% 95%,0 100%);
+}
+.printing { animation:print .38s var(--ease) both }
+@keyframes print { from{opacity:.2;clip-path:inset(0 0 92%);translate:0 -5px} }
+.unlock-note { margin:6px 0 8px; font-size:12px; color:#f1d6ac }
+
+.machine { position:relative; isolation:isolate; margin:8px 2px 9px }
+.machine-art { width:100% }
+.machine.entering { animation:machine-drop .55s var(--spring) }
+@keyframes machine-drop { from{transform:translateY(-30px) scale(.96);opacity:0} }
+.glass { position:absolute; z-index:1; left:9%; top:12%; width:67%; height:43%; border-radius:45% 45% 12px 12px }
+.glass.jump + .machine-art #inventory { animation:rattle .35s var(--ease) }
+@keyframes rattle { 30%{translate:0 -4px} 60%{translate:0 2px} }
+.lever { --pull:0; position:absolute; z-index:2; right:2%; top:27%; width:16%; height:53%; min-width:44px; touch-action:none }
+.knob {
+  position:absolute; top:2%; left:50%; width:39px; height:39px; border-radius:50%;
+  background:radial-gradient(circle at 35% 25%,#c86a47,#8f3b29 52%,#3e241b 88%);
+  border:1px solid #d0a170; box-shadow:0 5px 7px #120d0bb0,inset 0 0 0 3px #ebae8d1f;
+  transform:translate(-50%,calc(var(--pull)*75px)); transition:transform .26s var(--spring);
+}
+.knob::before { content:""; position:absolute; inset:7px; border:1px solid #e5a68374; border-radius:50% }
+.lever.wiggle { animation:wiggle .31s linear }
+.lever.last-capsule .knob { box-shadow:0 0 17px #e57758a3,inset 0 0 0 3px #ebae8d38 }
+@keyframes wiggle { 25%,75%{translate:-3px 0} 50%{translate:3px 0} }
+.lever-arrow { position:absolute; right:4%; bottom:4%; color:#e4c58b; font-size:21px; opacity:.48; pointer-events:none }
+.capsule-out {
+  --cap:#eee1c3; --rim:#c1a073; position:absolute; z-index:3; top:72%; left:43%;
+  width:92px; height:52px; transform:translateX(-50%); filter:drop-shadow(0 4px 6px #120d0b80);
+}
+.capsule-out.gold { --cap:#d7ad65; --rim:#a2783e }
+.capsule-out.red { --cap:#be4939; --rim:#7d2e25 }
+.shell-half {
+  position:absolute; top:6px; left:9px; width:37px; height:29px; border-radius:19px 2px 2px 19px;
+  border:1px solid #f7e3b595; background:linear-gradient(#fffae790,var(--cap) 27%,var(--cap) 63%,var(--rim));
+}
+.shell-half + .shell-half { left:46px; border-radius:2px 19px 19px 2px; filter:brightness(.90) }
+.capsule-out b { position:absolute; top:35px; inset-inline:0; color:#fff2d2; font-size:10px }
+.capsule-out.rolling .shell-half { animation:roll .52s var(--ease) both }
+@keyframes roll { 0%{transform:translate(-24px,-44px) rotate(-26deg);opacity:0} 65%{transform:translate(2px,4px) rotate(5deg)} 84%{transform:translateY(-3px)} }
+.capsule-out.cracked .shell-half { --split:-18px; --turn:-28deg; animation:crack .34s var(--ease) forwards }
+.capsule-out.cracked .shell-half + .shell-half { --split:18px; --turn:28deg }
+@keyframes crack { to{transform:translate(var(--split),-12px) rotate(var(--turn));opacity:0} }
+.word-card {
+  min-height:109px; padding:10px 13px; border:1px solid #9f794d; border-radius:9px;
+  background:#f5ead5; color:#513a2b; box-shadow:inset 0 0 0 3px #e1d1b4,0 6px 12px #111e1977;
+}
+.word-card h3 { font:700 24px var(--latin); margin-bottom:3px }
+.word-card p { font-size:12px; line-height:1.55 }
+.word-card .aside { margin-top:4px; font-weight:650 }
+.word-card .edition-tag { font-size:11px; margin-bottom:4px }
+.word-card[data-tone="gold"] { background:#e6c892 }
+.word-card[data-tone="red"] { background:var(--red); color:#fff3dd; box-shadow:inset 0 0 0 3px #8f2b21 }
+.word-card.promote { animation:promote .35s var(--ease) both }
+@keyframes promote { to{transform:translateY(-25px) scale(1.06);opacity:.15} }
+.capsule-progress { display:flex; justify-content:center; align-items:center; gap:6px; margin:7px 0; color:#ebcea0; font:11px var(--mono) }
+.capsule-progress i { width:8px; height:8px; border-radius:50%; border:1px solid #d9b780 }
+.capsule-progress i.full { background:#d8b16e }
+
+.flap {
+  padding:13px 12px 12px; text-align:center; position:relative; overflow:hidden; margin-bottom:10px;
+  background:linear-gradient(#26262a,#151b1a 50%,#242428); color:#fff2dc;
+}
+.flap::before,.flap::after {
+  content:""; position:absolute; width:7px; height:7px; top:8px; border-radius:50%;
+  background:linear-gradient(45deg,#b99962 44%,#594733 46% 54%,#e0c28c 56%);
+}
+.flap::before { left:8px } .flap::after { right:8px }
+.flap-date,.flap-foot { color:#e7cba1; font:11px var(--mono); letter-spacing:.09em }
+.flap-row { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; margin:7px 0; perspective:280px }
+.flap-row span {
+  position:relative; display:grid; place-items:center; height:47px; border:1px solid #000a; border-radius:5px;
+  background:linear-gradient(#38383c,#202124); font:700 clamp(19px,6vw,30px) var(--mono);
+  box-shadow:inset 0 1px #ffffff24,0 3px 2px #0007;
+}
+.flap-row span::after { content:""; position:absolute; inset:50% 0 auto; height:1px; background:#131414bd }
+.flap-row .flipping { animation:flap-turn .26s var(--ease) }
+.flap.solved .flap-row span { background:linear-gradient(#c45d4b,#a8352b) }
+@keyframes flap-turn { 45%{transform:rotateX(-88deg);filter:brightness(.6)} }
+.tense-query { font-weight:650; margin-bottom:7px }
+.tense-query em { display:block; color:#decaa8; font:italic 13px/1.5 var(--latin) }
+.cards { display:grid; gap:6px }
+.index-card {
+  position:relative; perspective:700px; width:100%; height:80px; border-radius:9px;
+  text-align:left; transition:height .36s var(--ease),transform .36s var(--spring);
+}
+.index-card.turned { height:147px }
+.index-inner { position:absolute; inset:0; transform-style:preserve-3d; transition:transform .48s var(--ease) }
+.index-card.turned .index-inner { transform:rotateY(180deg) }
+.index-face {
+  position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:7px 10px 7px 34px;
+  border:1px solid #cfb98d; border-radius:9px; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  background:repeating-linear-gradient(0deg,#977c4e10 0 1px,transparent 1px 19px),#f8eedb;
+  color:#392d25; font-size:11.5px; box-shadow:inset 0 0 0 2px #fff9e8;
+}
+.index-face strong { font:700 15px/1.2 var(--latin); color:#3b4030 }
+.index-face i { font:italic 13px/1.5 var(--latin) }
+.index-face b {
+  position:absolute; top:9px; left:8px; display:grid; width:18px; height:18px; place-items:center;
+  color:#fff0d8; background:#833427; border-radius:3px; font:11px var(--mono);
+}
+.index-back { transform:rotateY(180deg); padding:7px 10px; gap:4px; font-size:12px; line-height:1.49 }
+.index-back em {
+  align-self:flex-start; padding:1px 5px; border:1px solid currentColor; border-radius:2px;
+  color:#993b2c; font:700 11px var(--mono); rotate:-3deg;
+}
+.index-card[data-card="1"] .index-back em { color:#815719 }
+.index-card.correct { transform:translateY(-2px); box-shadow:0 0 0 2px #f3ce88,0 0 17px #e1a95577 }
+.answer { margin:9px 0 6px; border-left:2px solid var(--gold); padding:6px 9px; color:#fff0d6; background:#34473a; font-size:12px }
+.paper-boat { width:65px; margin:0 auto 5px; animation:boat-in .9s var(--ease) }
+@keyframes boat-in { from{opacity:0;translate:-25px 5px} }
+
+.bike-screen { padding-inline:13px }
+.bike-window {
+  --sky-a:#cbded5; --sky-b:#faedcd; --hill:#829b8d; --ridge:#aabda5;
+  --house:#54776b; --tree:#2f5a4a; --road:#657a6d; --grass:#647f6e; --verge:#aeb894;
+  position:relative; height:clamp(242px,44dvh,372px); overflow:hidden; border:1.5px solid var(--gold);
+  border-radius:15px; margin:0 auto 6px; background:linear-gradient(var(--sky-a),var(--verge));
+  box-shadow:0 7px 21px #0d1c166f;
+}
+.bike-window[data-sky="dusk"] {
+  --sky-a:#707995; --sky-b:#edaa74; --hill:#6d7a7d; --ridge:#b29086;
+  --house:#4b6062; --tree:#3a5250; --road:#606961; --grass:#6b7761; --verge:#a89a76;
+}
+.bike-window[data-sky="night"] {
+  --sky-a:#182740; --sky-b:#566e78; --hill:#435c69; --ridge:#516873;
+  --house:#374d53; --tree:#2d4345; --road:#474f51; --grass:#495c55; --verge:#65736b;
+}
+.bike-window > svg { width:100%; height:100% }
+.bike-window::after {
+  content:""; position:absolute; inset:5px; pointer-events:none;
+  background:
+    linear-gradient(#e6c792,#e6c792) left top/12px 1px,linear-gradient(#e6c792,#e6c792) left top/1px 12px,
+    linear-gradient(#e6c792,#e6c792) right top/12px 1px,linear-gradient(#e6c792,#e6c792) right top/1px 12px,
+    linear-gradient(#e6c792,#e6c792) left bottom/12px 1px,linear-gradient(#e6c792,#e6c792) left bottom/1px 12px,
+    linear-gradient(#e6c792,#e6c792) right bottom/12px 1px,linear-gradient(#e6c792,#e6c792) right bottom/1px 12px;
+  background-repeat:no-repeat;
+}
+.sky-a { stop-color:var(--sky-a) } .sky-b { stop-color:var(--sky-b) }
+.hills { fill:var(--hill) } .ridge { fill:var(--ridge) } .house { fill:var(--house) }
+.tree { fill:var(--tree) } .road { fill:var(--road) } .grass { fill:var(--grass) } .verge { fill:var(--verge) }
+.sky-a,.sky-b,.hills,.ridge,.house,.tree,.road,.grass,.verge,.sun-disc,.light-state,.night-art,.day-art {
+  transition:fill .6s,stop-color .6s,opacity .6s;
+}
+.sun-disc { fill:#f9db92 } .night-art,.light-state { opacity:0 }
+[data-sky="dusk"] .sun-disc { fill:#bd5941 }
+[data-sky="night"] .night-art,[data-sky="night"] .light-state,[data-sky="dusk"] .light-state { opacity:1 }
+[data-sky="night"] .day-art { opacity:0 }
+.stars { animation:starlight 3.2s ease-in-out infinite alternate }
+@keyframes starlight { to{opacity:.55} }
+.mile-star,#gate-light { opacity:0; transition:opacity .4s }
+.mile.passed .mile-star,#gate.lit #gate-light { opacity:1 }
+.mile.ringing .mile-star { animation:star-pop .65s ease-out }
+@keyframes star-pop { 40%{opacity:1;filter:drop-shadow(0 0 5px #f6d78c)} }
+#bell-unit.ringing { animation:bell-shake .32s ease-out; transform-origin:226px 210px }
+#ring-waves { opacity:0 }
+#ring-waves.ringing { animation:ring-wave .63s ease-out }
+@keyframes ring-wave { 10%{opacity:1} 100%{opacity:0;translate:5px -4px} }
+@keyframes bell-shake { 25%,65%{translate:0 -2px;rotate:-7deg} 45%{translate:0 1px;rotate:7deg} }
+.bell-bubble {
+  position:absolute; z-index:2; top:14%; right:10%; padding:4px 8px; border:1px solid #d5aa69;
+  border-radius:12px 12px 12px 3px; color:#5b3624; background:#fff2d7; font-weight:700; pointer-events:none;
+}
+.route { position:relative; height:29px; margin:0 12px 1px }
+.route-track,.route-fill { position:absolute; left:0; top:7px; width:100%; height:3px; border-radius:5px; background:#a5814a69 }
+.route-fill { background:#e1b775; transform:scaleX(0); transform-origin:left }
+.route-pin {
+  position:absolute; top:4px; translate:-50% 0; width:9px; height:9px; border-radius:50%;
+  border:1px solid #cc9c5d; background:#193329; color:#eddbc0;
+}
+.route-pin.passed { background:#f3ca81; box-shadow:0 0 6px #e6b96b99 }
+.route-pin small { position:absolute; top:8px; left:50%; translate:-50% 0; width:max-content; font-size:9px }
+.route-pin:last-child small { left:auto; right:-4px; translate:0 0 }
+.ride-caption { display:flex; align-items:center; min-height:47px; padding:6px 8px; border-radius:7px; color:#4c3e32; background:#f7edd8; font-size:11.5px; line-height:1.45 }
+.ride-controls { padding:6px 7px 4px; margin:7px 0 6px }
+.ride-row { display:grid; grid-template-columns:53px 66px minmax(0,1fr); gap:4px; align-items:center }
+.ride-row button { min-width:44px; border-radius:6px; font-size:11px; white-space:nowrap }
+#ride-toggle { background:#384c3a; border:1px solid #9d8457 }
+#ring { background:#a93b2d; border:1px solid #d39b67 }
+.sky-switch { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-radius:6px; background:#182b24; border:1px solid #826c49 }
+.sky-switch button[aria-pressed="true"] { background:#ecd4a7; color:#362d24 }
+.speed-head,.speed-ends { display:flex; justify-content:space-between; gap:6px; color:#f7e4bd; font-size:11px }
+.speed-head { padding:4px 1px 0 }
+.speed-ends { font:10px var(--mono); margin-top:-7px }
+#speed { margin:0; height:44px; width:100%; appearance:none; background:transparent; accent-color:#cca15e }
+#speed::-webkit-slider-runnable-track { height:4px; border-radius:4px; background:#af5948 }
+#speed::-moz-range-track { height:4px; border-radius:4px; background:#af5948 }
+#speed::-webkit-slider-thumb { appearance:none; width:19px; height:19px; margin-top:-7.5px; border:1px solid #f2d7a1; border-radius:50%; background:linear-gradient(#e0bc7d,#a87c49) }
+#speed::-moz-range-thumb { width:17px; height:17px; border:1px solid #f2d7a1; border-radius:50%; background:#cca15e }
+.bike-window.approach { animation:approach .4s var(--ease) forwards }
+@keyframes approach { to{transform:scale(1.08);opacity:.35} }
+
+.voice-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:14px 0 }
+.voice-card {
+  min-height:167px; display:flex; flex-direction:column; justify-content:center; padding:12px; border:1px solid #bb9962;
+  border-radius:6px; background:#f5ead5; color:#493a2a; box-shadow:inset 0 0 0 3px #dfcfac,0 6px 14px #09150f79;
+}
+.voice-card h3 { font:700 17px/1.2 var(--latin); margin-bottom:3px }
+.voice-card small { color:#734337; font-weight:650; font-size:11px }
+.voice-card p { margin-top:7px; font-size:12px; line-height:1.55 }
+.voice-card .verb { font:italic 13px/1.45 var(--latin); border-top:1px solid #b99f72; padding-top:6px }
+.sail-track {
+  --pull:0; position:relative; width:100%; height:103px; touch-action:none; isolation:isolate;
+  border-radius:12px; border:1px solid #a58251; overflow:hidden; background:#263e36;
+}
+.sail-track > svg { position:absolute; inset:0; width:100%; height:100% }
+.rail-label { position:absolute; bottom:8px; inset-inline:0; color:#f9e4ad; font-size:12px }
+.sail-thumb {
+  position:absolute; top:9px; left:calc(5% + var(--pull)*73%); width:62px;
+  color:var(--red); filter:drop-shadow(0 4px 2px #0008); transition:left .33s var(--spring);
+}
+.seal.dragging .half,.lever.dragging .knob,.sail-track.dragging .sail-thumb { transition:none }
+#sail.beacon-stage { background:radial-gradient(ellipse at 50% 62%,#ab81483b,transparent 65%) }
+.beacon-stage .voice-cards { grid-template-columns:1fr }
+.beacon-stage #passive { display:none }
+.beacon-stage .voice-card { min-height:0; padding:10px 13px; text-align:center }
+.beacon { text-align:center; padding:2px 0; animation:enter .42s var(--ease) both }
+.beacon > p { margin:7px auto; max-width:285px; color:#ffedd0 }
+#beacon-key { width:min(62vw,213px); margin:0 auto; touch-action:none; display:block; border-radius:50% }
+#beacon-key svg { overflow:visible }
+#beacon-ring { transform:rotate(-90deg); transform-origin:90px 90px }
+#halo { animation:breathe 2.3s ease-in-out infinite }
+#beacon-mark { color:#c6a676; transition:color .4s }
+.beams { opacity:0; transform-origin:90px 90px; transform:scale(.6); transition:.8s var(--ease) }
+.beacon.lit .beams { opacity:.8; transform:scale(1.16) }
+.beacon.lit #beacon-mark { color:#f7d79b; filter:drop-shadow(0 0 12px #ffc96b) }
+@keyframes breathe { 50%{opacity:.54;filter:drop-shadow(0 0 6px #edbb68)} }
+.oath { min-height:35px; font:700 clamp(21px,6.6vw,29px)/1.2 var(--serif); letter-spacing:.03em }
+.oath span { display:inline-block; opacity:0 }
+.lit .oath span { animation:ink-in .4s var(--ease) both; animation-delay:calc(var(--i)*61ms) }
+@keyframes ink-in { from{opacity:0;translate:0 6px;filter:blur(2px)} to{opacity:1;translate:0 0;filter:none} }
+
+.musicbox-screen { background:radial-gradient(ellipse at 50% 0,#7e674038,transparent 52%) }
+.wave-box { overflow:hidden; margin:8px 0 9px; padding:8px 8px 5px; color:#eed7a8; text-align:center }
+.wave-box p { font:11px/1.5 var(--latin); letter-spacing:.035em }
+#wave { display:block; width:100%; height:clamp(83px,14dvh,124px) }
+.bookmarks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin:8px 2px 9px }
+.bookmark {
+  min-height:119px; padding:7px 7px 13px; position:relative; border:1px dashed #bd9d686e;
+  border-radius:4px 4px 9px 9px; color:#d6c7a6; text-align:center;
+}
+.bookmark::before {
+  content:""; position:absolute; width:5px; height:5px; top:6px; left:calc(50% - 2px);
+  border-radius:50%; border:1px solid currentColor; opacity:.7;
+}
+.bookmark strong { display:block; margin:7px 0 3px; font:700 12px/1.4 var(--serif) }
+.bookmark p { visibility:hidden; font-size:11px; line-height:1.45 }
+.bookmark.shown {
+  color:#583b2d; background:#fff2db; border:1px solid #ba644b; box-shadow:inset 0 0 0 2px #fce7ce;
+  animation:mark-slide .46s var(--spring) both; clip-path:polygon(0 0,100% 0,100% 100%,50% 93%,0 100%);
+}
+.bookmark.shown p { visibility:visible }
+@keyframes mark-slide { from{opacity:0;translate:0 15px;rotate:-3deg} }
+.comb {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:start; gap:6px; position:relative;
+  overflow:hidden; touch-action:none; padding:9px 8px 5px; margin-top:6px;
+  border:1px solid #bca16f; border-radius:10px; background:linear-gradient(#2b271e 0 14px,#3d3c2f 14px 25px,#1e3028 25px);
+}
+.tooth {
+  display:flex; justify-content:flex-end; align-items:center; flex-direction:column; height:calc(130px - var(--i)*9px);
+  position:relative; min-width:0; padding:15px 1px 7px; border-radius:2px 2px 7px 7px; color:#3c291b;
+  background:repeating-linear-gradient(91deg,#fff4d322 0 1px,transparent 1px 4px),
+    linear-gradient(90deg,#9f7445,#e0ba79 16%,#c69e61 53%,#edcc87 84%,#a87d49);
+  border:1px solid #f0d7a1a6; border-top-color:#725632; box-shadow:inset 0 8px 8px #604c36a5,0 5px 6px #131a16;
+  transform-origin:top; touch-action:none;
+}
+.tooth::before { content:""; position:absolute; top:6px; width:7px; height:7px; border-radius:50%; background:linear-gradient(45deg,#8d683f,#e7c783 49%,#9c764d 51%,#d9ad6f) }
+.tooth b { font:700 12px var(--latin) }
+.tooth small { font-size:10px }
+.tooth.played { box-shadow:inset 0 8px 8px #604c36a5,inset 0 -10px 16px #fff0b999,0 2px 9px #e8b66d62 }
+.tooth.struck { animation:vibrate .6s ease-out both }
+@keyframes vibrate {
+  9%{transform:rotateX(20deg);filter:brightness(1.45)} 20%{transform:rotateX(-15deg)}
+  32%{transform:rotateX(9deg)} 45%{transform:rotateX(-6deg)} 65%{transform:rotateX(3deg)}
+}
+.melody-note { color:#f9e3ba; margin:8px 0 6px; font-size:12px; text-align:center }
+.melody-note em { font:italic 16px/1.5 var(--latin) }
+.idle .seal-text,.idle .switch-row[aria-pressed="true"] .hardware,.idle .lever-arrow,
+.idle .sail-thumb,.idle #beacon-key,.idle .index-card:not([aria-disabled]),.idle #stamp:not(.stamped),
+.idle #ride-toggle:not(:disabled),.idle #to-sail,.idle #show-poster,#ride-toggle.waiting { animation:breathe 1.8s ease-in-out infinite }
+.idle .comb::after {
+  content:""; position:absolute; inset:0 auto 0 -34%; width:32%; background:linear-gradient(90deg,transparent,#ffe5a864,transparent);
+  pointer-events:none; animation:sweep 2s ease-in-out infinite;
+}
+@keyframes sweep { 70%,100%{transform:translateX(450%)} }
+
+#transition { overflow:hidden; background:radial-gradient(ellipse at 50% 30%,#625739,var(--pine) 78%) }
+.unroll { position:absolute; inset:0; background:var(--paper); padding:17px; color:#aa4b35; animation:unroll 1.3s var(--ease) both }
+.unroll::before,.unroll::after { content:""; position:absolute; inset:13px; border:1px solid #bf9a61; animation:draw-frame 1.25s var(--ease) both }
+.unroll::after { inset:17px; border-color:#b75f49; animation-delay:.16s }
+.unroll svg { width:67px; margin:32px auto; animation:crest-rise 1.15s var(--ease) both }
+.folded-bookmarks { position:absolute; bottom:28px; left:24px; width:29px; height:39px; background:#d9b37a; opacity:.62; rotate:-15deg; clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%) }
+.folded-bookmarks:nth-of-type(2) { left:34px; rotate:3deg; background:#d5a989 }
+.folded-bookmarks:nth-of-type(3) { left:44px; rotate:18deg; background:#be8169 }
+@keyframes unroll { from{clip-path:inset(99% 0 0);filter:brightness(.84)} to{clip-path:inset(0)} }
+@keyframes draw-frame { 0%,35%{clip-path:inset(42% 48%);opacity:0} }
+@keyframes crest-rise { from{translate:0 100px;scale:1.8;opacity:.2} }
+.final-screen { background:#e9deca; color:#30271e; padding:9px 9px calc(15px + env(safe-area-inset-bottom)) }
+.letter {
+  position:relative; isolation:isolate; padding:16px 17px 15px; color:#342a22; border:1px solid #a9834d;
+  background:var(--paper); box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #b76853,0 4px 16px #73522b39;
+  user-select:text; -webkit-user-select:text;
+}
+.letter .crest { width:55px; margin:0 auto 3px; color:#ab4c39 }
+.letter .dateline { text-align:center; color:#6f5440; font-size:11px }
+.letter h2 { margin:9px 1px 5px; font-size:clamp(21px,6.3vw,28px); text-align:center; line-height:1.35; color:#72372a }
+.letter blockquote { text-align:center; color:#a34332; font:700 17px/1.5 var(--serif); margin-bottom:14px }
+.letter .prose { font-size:14.5px; line-height:1.92 }
+.letter .prose p { margin-bottom:9px }
+.letter .english { font-family:var(--latin); font-style:italic; color:#694637 }
+.final-screen.enter .letter .prose p { animation:ink-in .6s var(--ease) both }
+.final-screen.enter .letter .prose p:nth-child(2n) { animation-delay:.09s }
+.final-screen.enter .letter .prose p:nth-child(3n) { animation-delay:.17s }
+.letter .signature { display:grid; grid-template-columns:1fr auto; align-items:center; gap:8px; margin:12px 0 }
+.sign { font:700 15px/1.65 var(--serif) }
+.signature time { font-size:11px; color:#6f5440 }
+.stamp-button { width:80px; height:76px; padding:4px; border:1px dashed #ac5443; border-radius:3px; color:#803a2e; font-size:11px; text-align:center }
+.stamp-button.stamped { border-color:transparent }
+.stamp-button svg { width:63px; margin:auto; color:var(--red); transform:rotate(-4deg); animation:impress .45s var(--spring) }
+@keyframes impress { from{transform:scale(1.62) rotate(-12deg);opacity:.15} }
+.letter-foot { border-top:1px solid #c4a77f; padding-top:9px; color:#66503b; font-size:12px; line-height:1.65 }
+.completion { margin:10px 0 8px; padding:5px 6px; text-align:center; font-size:11px; color:#5a392b; border:1px solid #bd9666; border-radius:4px }
+.final-actions { display:grid; grid-template-columns:1.4fr 1fr; gap:6px; user-select:none; -webkit-user-select:none }
+#replay { grid-column:1/-1; color:#755242; text-decoration:underline; text-underline-offset:3px }
+
+.poster-layer {
+  position:absolute; z-index:20; inset:0; display:grid; place-items:center; padding:4px;
+  background:#192a22; overflow:hidden; touch-action:manipulation;
+}
+.poster-card {
+  width:min(100%,55vh);
+  width:min(100%,calc((100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.5625));
+  aspect-ratio:9/16; padding:7% 6.8% 5%; position:relative; isolation:isolate; container-type:inline-size;
+  display:flex; flex-direction:column; justify-content:space-between; text-align:center; color:#4b3227;
+  background:radial-gradient(ellipse at 50% 13%,#fff9e9,var(--paper) 61%,#eee1cc);
+  border:1px solid #bb945f; box-shadow:inset 0 0 0 5px #f4e7cf,inset 0 0 0 6px #a34f3b;
+  animation:enter .36s var(--ease);
+}
+.poster-crest { width:17%; margin:0 auto 3%; color:#ac5038 }
+.poster-card .dateline { font-size:11px; font-size:clamp(9px,3.35cqi,12px); color:#755b45 }
+.poster-card h2 { font-size:25px; font-size:clamp(17px,7.3cqi,28px); line-height:1.34; color:#783b2d; text-wrap:balance }
+.poster-card blockquote { font:700 18px/1.3 var(--serif); font-size:clamp(15px,6cqi,23px); color:#9c4232 }
+.poster-badges { display:flex; justify-content:center; flex-wrap:wrap; gap:4px }
+.poster-badges span { padding:2px 5px; border:1px solid #b18a57; color:#573b2a; border-radius:10px; font-size:10px; font-size:clamp(8px,3.1cqi,11px) }
+.poster-excerpt { border-block:1px solid #ad8555; padding:5% 1%; font-size:13px; font-size:clamp(10px,4.2cqi,15px); line-height:1.65 }
+.poster-english { color:#764a36; font:italic 14px/1.45 var(--latin); font-size:clamp(11px,4.5cqi,16px) }
+.poster-sign { display:grid; grid-template-columns:1fr 19%; gap:3px; align-items:end; text-align:left; font-size:11px; font-size:clamp(9px,3.4cqi,12px) }
+.poster-sign svg { transform:rotate(-7deg); color:var(--red) }
+.poster-sign .foil { color:#ad8750; opacity:.66 }
+.poster-tip {
+  position:absolute; z-index:2; top:calc(8px + env(safe-area-inset-top)); left:50%; translate:-50% 0;
+  width:max-content; max-width:95%; padding:5px 9px; border-radius:15px; background:#182c24ee; color:#fff1d7;
+  font-size:11px; box-shadow:0 2px 9px #0004; pointer-events:none;
+}
+@media(max-height:760px) {
+  .bike-window { height:clamp(220px,40dvh,310px) }
+  .envelope { padding-top:19px }
+  .head { margin-bottom:7px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .screen.enter,.printing,.bookmark.shown,.paper-boat,.poster-card { animation-duration:.13s }
+  .idle .comb::after,.stars,#halo { animation:none }
+}
+</style>
+</head>
+<body>
+<svg class="vault" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <filter id="fiber" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".73 .39" numOctaves="3" seed="22"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <linearGradient id="brass" x2="0" y2="1">
+      <stop stop-color="#f5dca5"/><stop offset=".32" stop-color="#bf955c"/><stop offset=".53" stop-color="#82603e"/>
+      <stop offset=".82" stop-color="#d9b980"/><stop offset="1" stop-color="#9c754b"/>
+    </linearGradient>
+    <linearGradient id="seal-ink" x2="1" y2=".7">
+      <stop stop-color="#d45443"/><stop offset=".57" stop-color="#BC3B2C"/><stop offset="1" stop-color="#8b2b24"/>
+    </linearGradient>
+    <pattern id="perfs" width="12" height="10" patternUnits="userSpaceOnUse"><circle cx="6" cy="5" r="2" fill="#000"/></pattern>
+    <mask id="seal-perfs" x="0" y="0" width="400" height="64" maskUnits="userSpaceOnUse">
+      <rect width="400" height="64" fill="#fff"/>
+      <rect width="400" height="10" fill="url(#perfs)"/><rect y="54" width="400" height="10" fill="url(#perfs)"/>
+    </mask>
+    <symbol id="seal-art" viewBox="0 0 400 64" preserveAspectRatio="none">
+      <g mask="url(#seal-perfs)">
+        <rect width="400" height="64" rx="3" fill="url(#seal-ink)"/>
+        <path d="M0 12h400M0 52h400" stroke="#ffd6a4" opacity=".52" stroke-dasharray="3 3"/>
+        <path d="M10 30h47m285 0h47" stroke="#ffdfa2" opacity=".55"/>
+        <path d="m65 30 5-5 5 5-5 5Zm260 0 5-5 5 5-5 5Z" fill="#ebbf81" opacity=".66"/>
+      </g>
+    </symbol>
+    <symbol id="light-sail" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width=".55" stroke-dasharray="2 3"/>
+      <path d="M29 66Q45 48 59 25L57 64Zm33-28 13 28H62ZM24 71h54L69 80H36Z" fill="currentColor"/>
+      <path d="M35 87q8-5 15 0t15 0M60 17l2-4m8 10 7-5m0 14 7-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="red-stamp" viewBox="0 0 70 70">
+      <rect x="3" y="3" width="64" height="64" rx="4" fill="currentColor"/>
+      <rect x="7" y="7" width="56" height="56" rx="2" fill="none" stroke="#f8e7cf" stroke-width="1.2"/>
+      <path d="M12 35h46M35 11v48" stroke="#ffecd5" opacity=".5" stroke-width=".7"/>
+      <g fill="#fff0d5" text-anchor="middle" font-family="Songti SC, STSong, serif" font-size="18" font-weight="bold">
+        <text x="22" y="29">已</text><text x="48" y="29">阅</text>
+        <text x="22" y="54">逐</text><text x="48" y="54">光</text>
+      </g>
+      <path d="m6 14 4-1-3 4m56 30-4 1 3 3m-56 9 5-2" stroke="#f7e7d0" stroke-width=".7" opacity=".8"/>
+    </symbol>
+    <symbol id="screw" viewBox="0 0 12 12">
+      <circle cx="6" cy="6" r="5" fill="#382d21"/><circle cx="6" cy="5.5" r="4.5" fill="url(#brass)"/>
+      <path d="m3.9 7.5 4.2-4" stroke="#62472e" stroke-width="1.2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="device" data-scene="envelope">
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <header class="topbar" id="toolbar">
+    <div class="meter" aria-label="游览进度">
+      <output id="page-number">1 / 8</output>
+      <span id="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <button class="chip" id="sound" type="button" aria-label="音效" aria-pressed="true"><span>声</span></button>
+    <button class="chip" id="skip-top" type="button" data-click hidden><span>跳过</span></button>
+  </header>
+
+  <main id="stage">
+    <section class="screen" id="envelope" tabindex="-1" aria-labelledby="envelope-title">
+      <div class="envelope-layout">
+        <div class="envelope-center">
+          <div class="under-board metal" aria-hidden="true">
+            <svg viewBox="0 0 150 103">
+              <path d="M13 83a62 62 0 0 1 124 0Z" fill="#edd9ae" stroke="currentColor" stroke-width="3"/>
+              <path d="M24 80a51 51 0 0 1 80-45" fill="none" stroke="#718b72" stroke-width="5"/>
+              <path d="M104 35a51 51 0 0 1 22 45" fill="none" stroke="#bc3b2c" stroke-width="5"/>
+              <path d="m74 80 38-34-34 40Z" fill="#bc3b2c"/><circle cx="76" cy="81" r="5" fill="url(#brass)"/>
+            </svg>
+          </div>
+          <div class="envelope">
+            <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#fiber)"/></svg>
+            <svg class="fold" viewBox="0 0 340 146" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 0 170 84 340 0v146H0Z" fill="#eadfc9"/><path d="m0 145 170-94 170 94" fill="#f3e7d4" stroke="#ceba99"/>
+              <path d="M8 137h324M8 18v118m324-118v118" fill="none" stroke="#c7af89" stroke-dasharray="3 3"/>
+            </svg>
+            <p class="date">2026.12.22 · 山东省实验中学德润校区 · 致王喆老师</p>
+            <h1 id="envelope-title">语法课暂停：<br>今日主角控制台</h1>
+            <p class="edition">Hold That Lesson · 12.22 Edition</p>
+            <div class="note">
+              <svg class="clip" viewBox="0 0 30 60" aria-hidden="true">
+                <path d="M8 46V13c0-11 16-11 16 0v34c0 14-21 14-21 0V17c0-9 12-9 12 0v29" fill="none" stroke="#6d5330" stroke-width="3.8"/>
+                <path d="M8 46V13c0-11 16-11 16 0v34c0 14-21 14-21 0V17c0-9 12-9 12 0v29" fill="none" stroke="#dcb980" stroke-width="2.1"/>
+              </svg>
+              王老师好！声明在先：这不是学校通知，不是教研问卷，更不是学生请假条——只是您以前的学生刷到今天喜报后，连夜攒的一份小机关。烦请向右撕开封条查收。
+            </div>
+            <button class="seal" id="seal" type="button" aria-label="向右撕开封条，亦可轻点">
+              <span class="half"><svg viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true"><use href="#seal-art"/></svg></span>
+              <span class="half"><svg viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true"><use href="#seal-art"/></svg></span>
+              <span class="seal-text">向右撕开封条 ＞＞＞</span>
+            </button>
+          </div>
+        </div>
+        <footer class="envelope-foot">
+          <button class="plain-link" id="skip-start" type="button" data-click>手头正忙？跳过机关直接看祝贺信</button>
+          <p>纯私人贺礼·来自以前的学生（非学校通知）</p>
+        </footer>
+      </div>
+    </section>
+
+    <section class="screen" id="console" tabindex="-1" aria-labelledby="console-title" hidden>
+      <div class="gauge metal">
+        <svg viewBox="0 0 360 193" aria-labelledby="dial-title" role="img">
+          <title id="dial-title">班主任警觉度模拟仪表</title>
+          <defs><radialGradient id="dial-paper" cx=".48" cy=".42" r=".68"><stop stop-color="#fff3d8"/><stop offset=".82" stop-color="#eed5a8"/><stop offset="1" stop-color="#b79a6a"/></radialGradient></defs>
+          <rect x="9" y="5" width="342" height="181" rx="22" fill="url(#brass)" stroke="#49382a" stroke-width="2"/>
+          <rect x="17" y="12" width="326" height="167" rx="17" fill="url(#dial-paper)" stroke="#674e31" stroke-width="2"/>
+          <use href="#screw" x="21" y="17" width="13" height="13"/><use href="#screw" x="326" y="17" width="13" height="13"/>
+          <use href="#screw" x="21" y="160" width="13" height="13"/><use href="#screw" x="326" y="160" width="13" height="13"/>
+          <path d="M65 126a118 118 0 0 1 152-87" fill="none" stroke="#739076" stroke-width="9"/>
+          <path d="M217 39a118 118 0 0 1 50 34" fill="none" stroke="#ba985d" stroke-width="9"/>
+          <path d="M267 73a118 118 0 0 1 28 53" fill="none" stroke="#BC3B2C" stroke-width="9"/>
+          <g id="dial-ticks" stroke="#624936"></g>
+          <g fill="#654a33" font-family="monospace" font-size="10" text-anchor="middle">
+            <text x="81" y="145">0</text><text x="119" y="83">33</text><text x="238" y="83">66</text><text x="277" y="145">MAX</text>
+          </g>
+          <path d="m174 151 6-103 6 103-6 10Z" fill="#b2392c" stroke="#812e25" id="needle"/>
+          <circle cx="180" cy="151" r="10" fill="#644d34"/><circle cx="180" cy="150" r="7" fill="url(#brass)"/>
+        </svg>
+        <output class="readout" id="alert-value" aria-live="polite">100% MAX</output>
+        <p class="instrument-label">Homeroom Alert Level · 班主任警觉度</p>
+      </div>
+      <h2 id="console-title" class="heading" style="font-size:17px">步骤 1 / 3 · 先请王老师把“职业惯性插件”拨到休眠档</h2>
+      <p class="micro">（全国班主任与英语老师通用行业默契，纯属善意调侃，请勿对号入座）</p>
+      <div class="slot" aria-hidden="true"></div>
+      <p class="receipt" id="receipt" role="status">三枚开关待校准。</p>
+      <div class="switch-bank">
+        <button type="button" class="switch-row" data-switch="0" aria-pressed="true">
+          <span><strong>The "Just One More Minute" Loop</strong><small>下课铃响后的“我就再讲最后一句”</small></span><span class="hardware" aria-hidden="true">ON</span>
+        </button>
+        <button type="button" class="switch-row" data-switch="1" aria-pressed="true">
+          <span><strong>Window-Side Silent Check-In</strong><small>路过教室窗外时的“无声眼神巡场”</small></span><span class="hardware" aria-hidden="true">ON</span>
+        </button>
+        <button type="button" class="switch-row" data-switch="2" aria-pressed="true">
+          <span><strong>Clause-Scanning Reflex</strong><small>看见长文章就下意识划主谓宾的职业反射</small></span><span class="hardware" aria-hidden="true">ON</span>
+        </button>
+      </div>
+      <div id="console-ready" hidden>
+        <p class="unlock-note">ALERT · 检测到“语法校对本能”仍在后台运行！前面有一则今日喜报，急需您把关时态 →</p>
+        <button type="button" class="main-action" id="to-gacha" data-click>去校对喜报时态 →</button>
+      </div>
+    </section>
+
+    <section class="screen" id="gacha" tabindex="-1" aria-labelledby="gacha-title" hidden>
+      <header class="head">
+        <p class="kicker">Classroom Word Dispenser</p>
+        <h2 class="heading" id="gacha-title">讲台高频词 · 黄铜扭蛋匣</h2>
+        <p class="sub">警觉度已归零！下拉右侧黄铜压杆，看看讲台今天会滚出哪三个词</p>
+        <p class="micro">（全国英语课堂通用高频词，善意调侃，请勿对号入座）</p>
+      </header>
+      <div class="machine" id="machine">
+        <button class="glass" id="glass" type="button" aria-label="轻敲扭蛋匣玻璃"></button>
+        <svg class="machine-art" viewBox="0 0 360 310" role="img" aria-label="带磨砂胶囊窗、黄铜压杆及出蛋槽的复古扭蛋匣">
+          <defs>
+            <linearGradient id="enamel" x2=".94" y2="1"><stop stop-color="#527262"/><stop offset=".43" stop-color="#1F332C"/><stop offset="1" stop-color="#132a23"/></linearGradient>
+            <linearGradient id="frost" x2="1" y2="1"><stop stop-color="#d2e4cd" stop-opacity=".36"/><stop offset=".43" stop-color="#f5e5be" stop-opacity=".03"/><stop offset="1" stop-color="#b5ceb9" stop-opacity=".25"/></linearGradient>
+            <linearGradient id="capsule-white" x2="0" y2="1"><stop stop-color="#fff9e4"/><stop offset="1" stop-color="#ad926d"/></linearGradient>
+            <linearGradient id="capsule-gold" x2="0" y2="1"><stop stop-color="#f7d799"/><stop offset="1" stop-color="#ac7c3c"/></linearGradient>
+            <linearGradient id="capsule-red" x2="0" y2="1"><stop stop-color="#e37d62"/><stop offset="1" stop-color="#8f2b25"/></linearGradient>
+            <clipPath id="cabin-clip"><path d="M36 153v-48Q36 37 151 37t115 68v48Z"/></clipPath>
+            <path id="empty-cap" d="M0 13A13 13 0 0 1 13 0h27a13 13 0 0 1 0 26H13A13 13 0 0 1 0 13Z"/>
+          </defs>
+          <path d="M26 278h265v20H26z" fill="#101b15" stroke="#a27d4d"/>
+          <rect x="18" y="13" width="270" height="273" rx="23" fill="url(#enamel)" stroke="url(#brass)" stroke-width="3"/>
+          <rect x="25" y="20" width="256" height="259" rx="18" fill="none" stroke="#e5bd75" opacity=".43"/>
+          <path d="M36 153v-48Q36 37 151 37t115 68v48Z" fill="#182e26" stroke="url(#brass)" stroke-width="4"/>
+          <g clip-path="url(#cabin-clip)">
+            <g id="inventory" stroke="#fae1ac" stroke-width=".7">
+              <g transform="translate(55 86) rotate(11)"><use href="#empty-cap" fill="url(#capsule-white)"/><path d="M28 1v24"/></g>
+              <g transform="translate(118 64) rotate(27)"><use href="#empty-cap" fill="url(#capsule-gold)"/><path d="M27 1v24"/></g>
+              <g transform="translate(179 73) rotate(-14)"><use href="#empty-cap" fill="url(#capsule-white)"/><path d="M26 1v24"/></g>
+              <g transform="translate(91 123) rotate(-19)"><use href="#empty-cap" fill="url(#capsule-gold)"/><path d="M28 1v24"/></g>
+              <g transform="translate(197 113) rotate(9)"><use href="#empty-cap" fill="url(#capsule-gold)"/><path d="M28 1v24"/></g>
+              <g data-stock="0" transform="translate(42 126) rotate(17)"><use href="#empty-cap" fill="url(#capsule-white)"/><path d="M28 1v24"/></g>
+              <g data-stock="1" transform="translate(170 102) rotate(33)"><use href="#empty-cap" fill="url(#capsule-gold)"/><path d="M28 1v24"/></g>
+              <g data-stock="2" transform="translate(130 126) rotate(-5)"><use href="#empty-cap" fill="url(#capsule-red)"/><path d="M27 1v24"/></g>
+            </g>
+            <rect x="36" y="36" width="230" height="119" fill="url(#frost)"/>
+            <path d="m57 143 77-111m-42 115 78-115m44 111 49-72" stroke="#fff6d9" stroke-width="7" opacity=".13"/>
+          </g>
+          <rect x="40" y="164" width="224" height="38" rx="5" fill="#b18a55" stroke="#e9c98e"/>
+          <rect x="44" y="168" width="216" height="30" rx="3" fill="#25382d"/>
+          <text x="153" y="180" fill="#f1d39d" font-family="Georgia,serif" font-size="10.5" text-anchor="middle">Classroom Word Dispenser</text>
+          <text x="153" y="193" fill="#f1d39d" font-size="9" text-anchor="middle">今日词卡扭蛋匣</text>
+          <path d="M83 259v-20q0-22 26-22h90q26 0 26 22v20Z" fill="#0c1a14" stroke="url(#brass)" stroke-width="5"/>
+          <path d="M87 252q64-9 134 0v8H87Z" fill="#715234"/>
+          <rect x="303" y="77" width="34" height="167" rx="14" fill="#162821" stroke="#c7a16a"/>
+          <rect x="315" y="84" width="10" height="153" rx="4" fill="url(#brass)" stroke="#715334"/>
+          <path d="M310 104h-9m9 24h-9m9 24h-9m9 24h-9m9 24h-9" stroke="#dfbf80" opacity=".6"/>
+          <use href="#screw" x="26" y="26" width="12" height="12"/><use href="#screw" x="266" y="26" width="12" height="12"/>
+          <use href="#screw" x="27" y="264" width="12" height="12"/><use href="#screw" x="266" y="264" width="12" height="12"/>
+        </svg>
+        <button class="lever" id="lever" type="button" aria-label="向下拉黄铜压杆，亦可轻点"><span class="knob" aria-hidden="true"></span></button>
+        <span class="lever-arrow" aria-hidden="true">↓</span>
+        <button type="button" class="capsule-out" id="capsule" aria-label="轻点敲开胶囊" hidden>
+          <span class="shell-half"></span><span class="shell-half"></span><b>轻点敲开</b>
+        </button>
+      </div>
+      <div class="word-card" id="word-card" aria-live="polite">
+        <h3 id="word">抽一枚词卡</h3>
+        <p class="edition-tag" id="word-edition" hidden>新锐·2026.12.22 今日限定词</p>
+        <p id="word-definition">胶囊滚进槽后，轻点敲开。</p>
+        <p class="aside" id="word-aside"></p>
+      </div>
+      <div class="capsule-progress" aria-label="已敲开的胶囊数">
+        <i></i><i></i><i></i><output id="capsule-count">0 / 3</output>
+      </div>
+      <p class="sub" id="lever-hint">下拉压杆，也可以轻点圆柄 ↓</p>
+      <button type="button" class="main-action" id="to-tense" data-click hidden>带着词卡，校对喜报时态 →</button>
+    </section>
+
+    <section class="screen" id="tense" tabindex="-1" aria-labelledby="tense-title" hidden>
+      <div class="flap metal" id="flap" aria-live="polite">
+        <p class="flap-date">2026.12.22 · JINAN LIST</p>
+        <div class="flap-row" aria-hidden="true"><span>EM</span><span>ER</span><span>GI</span><span>N</span><span>G</span></div>
+        <p class="flap-foot" id="flap-caption">"EMERGING" CLASS TEACHER</p>
+      </div>
+      <h2 class="heading" id="tense-title" style="font-size:20px">机械翻页牌 · 时态校对</h2>
+      <p class="tense-query">步骤 2 / 3 · 喜报已发，请王老师判定：这件事该用哪个英语时态？<em>Which tense captures today's news accurately?</em></p>
+      <div class="cards">
+        <button type="button" class="index-card" data-card="0" aria-expanded="false">
+          <span class="index-inner">
+            <span class="index-face"><b>A</b><strong>Past Simple（一般过去时）</strong><i>He already took home the final prize.</i><span>已经把奖领完、圆满收官啦？</span></span>
+            <span class="index-face index-back" aria-hidden="true"><em>FACT CHECK!</em><span>王老师手滑啦！学校喜报写得明明白白：经个人申报、区县教体局和直属学校推荐、市级专家评审，这是入选市级人选名单，不是已经领奖收官——咱们主打一个严谨，换张卡再试试！</span></span>
+          </span>
+        </button>
+        <button type="button" class="index-card" data-card="1" aria-expanded="false">
+          <span class="index-inner">
+            <span class="index-face"><b>B</b><strong>Simple Future（一般将来时）</strong><i>Someday he might make the list.</i><span>大概以后某天才会入选吧？</span></span>
+            <span class="index-face index-back" aria-hidden="true"><em>TOO MODEST!</em><span>您这也太谦虚了！2026年12月22日学校公众号的喜报都已经发出来啦，别把今天的实打实的好消息推到一般将来时～</span></span>
+          </span>
+        </button>
+        <button type="button" class="index-card" data-card="2">
+          <span class="index-inner"><span class="index-face"><b>C</b><strong>Present Continuous（现在进行时）</strong><i>He is setting sail, chasing the light.</i><span>入选市级人选名单，新航程正在启航！</span></span></span>
+        </button>
+      </div>
+      <div id="tense-answer" hidden>
+        <p class="answer" role="status">Bingo！完全精准——入选济南市‘新锐班主任’市级人选名单不是终点，而是正在展开的现在进行时。</p>
+        <svg class="paper-boat" viewBox="0 0 84 38" aria-hidden="true"><path d="m4 16 77 1-16 15H23Zm18 0L42 3l21 14M42 4l-1 22m-14-9 14 9 14-9" fill="none" stroke="#f6ebd5" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <button type="button" class="main-action" id="to-bike" data-click>最后一步：把语态切到今天 →</button>
+      </div>
+    </section>
+
+    <section class="screen bike-screen" id="bicycle" tabindex="-1" aria-labelledby="bike-title" hidden>
+      <header class="head">
+        <p class="kicker">Present Continuous · On the Way</p>
+        <h2 class="heading" id="bike-title">逐光骑行道 · 驶向新锐渡口</h2>
+        <p class="sub">步骤 4/6 · 喜报正在路上，骑向新锐渡口</p>
+      </header>
+      <div class="bike-window" id="bike-window" data-sky="day">
+        <svg viewBox="0 0 360 366" role="img" aria-labelledby="ride-title ride-description">
+          <title id="ride-title">逐光骑行道</title>
+          <desc id="ride-description">王老师身穿松绿西装、戴朱砂围巾，骑一辆黄铜复古单车。车筐载着英文书、卷轴与小帆旗。</desc>
+          <defs>
+            <linearGradient id="ride-sky" x2="0" y2="1"><stop class="sky-a"/><stop offset="1" class="sky-b"/></linearGradient>
+            <radialGradient id="lamp-glow"><stop stop-color="#ffe6a3" stop-opacity=".82"/><stop offset="1" stop-color="#ffd78a" stop-opacity="0"/></radialGradient>
+            <linearGradient id="jacket" x2=".92" y2="1"><stop stop-color="#496451"/><stop offset=".73" stop-color="#213c32"/><stop offset="1" stop-color="#1a3028"/></linearGradient>
+            <linearGradient id="face" x2=".83" y2="1"><stop stop-color="#efd0af"/><stop offset="1" stop-color="#c28f70"/></linearGradient>
+            <linearGradient id="scarf-ink" x2="1" y2=".72"><stop stop-color="#a22d27"/><stop offset=".54" stop-color="#BC3B2C"/><stop offset="1" stop-color="#d26b52"/></linearGradient>
+            <pattern id="weave" width="7" height="6" patternUnits="userSpaceOnUse"><rect width="7" height="6" fill="#8e673d"/><path d="M0 1h7m-7 3h7m-6-4v3m4 0v3" stroke="#dfb57b" stroke-width=".8" opacity=".83"/></pattern>
+            <g id="far-segment">
+              <path class="ridge" d="M0 172Q42 148 72 156t75-7q23-15 39-11 25 8 41 17 24 14 43 7 45-18 90 10v95H0Z"/>
+              <path class="hills" d="M0 198q40-26 79-22t73 11q34 15 63-3 38-22 78-13t67 27v69H0Z"/>
+              <path d="M0 213q45-4 77-20t84 0q49 16 96-2t103 22v47H0Z" fill="#d1d4ad" opacity=".28"/>
+              <path d="M8 89q12-6 23-3 10-19 26-13 13-12 25 5 17-2 29 11m109 9q12-7 30-4 11-15 25-9 14-8 24 7 20-3 29 9" fill="#fff1d0" opacity=".48" class="day-art"/>
+            </g>
+            <g id="academy">
+              <path d="M0 31 31 11l26 14L79 8l33 19-2 8H3Z" class="tree"/>
+              <path d="M12 34h89v34H12Z" class="house"/>
+              <path d="M21 43h11v17H21Zm20 0h11v17H41Zm21 0h11v17H62Zm20 0h11v17H82Z" fill="#e6d6a4" opacity=".53"/>
+              <path d="M3 68h109M31 15l3 14m44-17 4 15" stroke="#243f34" opacity=".7"/>
+              <path d="M33 13V4h4v9m38-3V0h5v10" fill="#7c8e74"/>
+            </g>
+            <g id="street-tree">
+              <path d="M17 83V25m0 26L5 39m12 0 11-13" fill="none" stroke="#6a5841" stroke-width="3.4"/>
+              <path d="M17 0C5 1 2 15 4 21-7 30-3 49 10 52c6 11 20 7 24-3 14-6 12-25 4-33C35 5 27-3 17 0Z" class="tree"/>
+              <path d="M17 8C7 12 16 24 10 34M30 24c3 9-3 15-11 19" fill="none" stroke="#a5ae82" stroke-width="2" opacity=".46"/>
+            </g>
+            <g id="street-lamp">
+              <path d="M9 88V15q0-8 8-8h11" fill="none" stroke="#4b4a3a" stroke-width="2.5"/>
+              <path d="M3 88h13m7-72 4-10h7l4 10Z" fill="#4c4937" stroke="#3b4535"/>
+              <circle cx="30" cy="21" r="27" fill="url(#lamp-glow)" class="light-state"/>
+              <path d="M25 16h11l-2 5h-7Z" fill="#f9dca3" class="light-state"/>
+            </g>
+            <g id="mid-segment">
+              <path d="M0 240q52-9 100 0t90-1q78-6 170 1v39H0Z" class="grass"/>
+              <use href="#academy" x="16" y="169"/><use href="#academy" x="223" y="178"/>
+              <use href="#street-tree" x="130" y="173"/><use href="#street-tree" x="314" y="179"/>
+              <use href="#street-lamp" x="183" y="172"/><use href="#street-lamp" x="3" y="177"/>
+              <path d="M0 259h360" stroke="#d6caa6" stroke-width="2" opacity=".42" stroke-dasharray="45 15"/>
+            </g>
+            <g id="near-segment">
+              <path class="verge" d="M0 276h360v8H0Z"/><path class="road" d="M0 283h360v54H0Z"/>
+              <path d="M0 286h360" stroke="#ead3a0" opacity=".40"/>
+              <path d="M10 319h38m29 0h38m36 0h38m29 0h38m34 0h38" stroke="#f4e9ce" stroke-width="2.1" opacity=".71" stroke-linecap="round"/>
+              <path class="verge" d="M0 337h360v29H0Z"/>
+              <path d="M23 346l-4-7m4 7 5-11m102 15 2-11m-2 11-6-7m93 1 4-9m-4 9-1-13m112 16 1-10m-1 10-5-4" fill="none" stroke="#496d53" stroke-width="1.5"/>
+              <path d="M8 356h49m27-8h22m55 12h55m76-8h26" stroke="#e8d9ad" opacity=".36"/>
+            </g>
+            <g id="wheel">
+              <circle r="39" fill="#e9dfc50c" stroke="#242a25" stroke-width="5"/>
+              <circle r="36" fill="none" stroke="#ded0ad" stroke-width="1.4"/>
+              <path d="M0-35v70m-35-35h70m-60-25 50 50m-50 0 50-50m-11-7-28 64m46-46-64 28m0-28 64 28m-46-46 28 64" stroke="#f2d6a4" stroke-width=".65" opacity=".82"/>
+              <circle r="5" fill="#75553e" stroke="#f4d59e" stroke-width="1.6"/><path d="M-2-34v7" stroke="#dab477" stroke-width="2"/>
+            </g>
+            <g id="sign-face">
+              <path d="M0 25v133m-20-2h40" stroke="#6d5638" stroke-width="5"/>
+              <path d="M-64 9q0-15 14-18H50q14 3 14 18v43q0 6-6 6H-58q-6 0-6-6Z" fill="#f7e7c6" stroke="#b68d56" stroke-width="2"/>
+              <path d="M-63 9q0-15 13-18H50q13 3 13 18v8H-63Z" fill="#a94033"/>
+              <path d="M-57 53H57" stroke="#c9a375"/>
+            </g>
+            <path id="mile-star-shape" d="m49-12 4-6 2 6 6 3-6 2-3 6-2-6-6-3Z" fill="#ffdc8b"/>
+          </defs>
+          <rect width="360" height="366" fill="url(#ride-sky)"/>
+          <g class="day-art"><circle class="sun-disc" cx="266" cy="72" r="26"/><circle cx="266" cy="72" r="35" fill="none" stroke="#f6dba8" opacity=".35"/></g>
+          <g class="night-art" fill="#f0ce86">
+            <path d="M271 42a24 24 0 1 0 22 33 21 21 0 0 1-22-33Z"/>
+            <g class="stars">
+              <circle cx="31" cy="72" r="1.7"/><circle cx="105" cy="28" r="1.2"/><circle cx="150" cy="74" r="1.5"/>
+              <circle cx="313" cy="48" r="1.3"/><circle cx="219" cy="35" r="1.6"/><circle cx="66" cy="110" r="1"/>
+              <circle cx="321" cy="130" r="1.3"/><path d="M80 51v9m-4-4h8m111 45v7m-4-4h8" stroke="#f0ce86"/>
+            </g>
+          </g>
+          <g id="far"><use href="#far-segment"/><use href="#far-segment" x="360"/></g>
+          <g id="mid"><use href="#mid-segment"/><use href="#mid-segment" x="360"/></g>
+          <g id="near"><use href="#near-segment"/><use href="#near-segment" x="360"/></g>
+
+          <g id="mile-0" class="mile" hidden>
+            <use href="#sign-face"/><use class="mile-star" href="#mile-star-shape"/>
+            <g text-anchor="middle"><text y="10" fill="#ffecc5" font-size="11" font-family="monospace">01 · Initiative</text><text y="37" fill="#513e2e" font-size="14" font-weight="bold">个人申报</text></g>
+          </g>
+          <g id="mile-1" class="mile" hidden>
+            <use href="#sign-face"/><use class="mile-star" href="#mile-star-shape"/>
+            <g text-anchor="middle"><text y="10" fill="#ffecc5" font-size="11" font-family="monospace">02 · Endorsement</text>
+              <text y="32" fill="#513e2e" font-size="11.5" font-weight="bold">区县教体局和</text>
+              <text y="47" fill="#513e2e" font-size="11.5" font-weight="bold">直属学校推荐</text>
+            </g>
+          </g>
+          <g id="mile-2" class="mile" hidden>
+            <use href="#sign-face"/><use class="mile-star" href="#mile-star-shape"/>
+            <g text-anchor="middle"><text y="10" fill="#ffecc5" font-size="11" font-family="monospace">03 · Selection</text>
+              <text y="38" fill="#513e2e" font-size="12" font-weight="bold">市级专家评审入选</text>
+            </g>
+          </g>
+          <g id="gate" hidden>
+            <circle id="gate-light" cx="0" cy="118" r="82" fill="url(#lamp-glow)"/>
+            <path d="M-72 309V188q0-79 72-79t72 79v121" fill="none" stroke="#775337" stroke-width="16"/>
+            <path d="M-72 308V188q0-79 72-79t72 79v120" fill="none" stroke="url(#brass)" stroke-width="11"/>
+            <path d="M-72 308V188q0-79 72-79t72 79v120" fill="none" stroke="#aa4a37" stroke-width="4"/>
+            <rect x="-75" y="128" width="150" height="27" rx="5" fill="#9e3a2e" stroke="#dfbc77" stroke-width="2"/>
+            <text y="146" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffedc6">新锐扬帆渡口</text>
+            <use href="#light-sail" x="-22" y="87" width="44" height="44" style="color:#ffde90"/>
+            <path d="M-81 309h20m120 0h22" stroke="#694d34" stroke-width="5" stroke-linecap="round"/>
+          </g>
+
+          <g id="bike-figure" transform="translate(-100 0)">
+            <ellipse cx="177" cy="322" rx="112" ry="8" fill="#1d2b233c"/>
+            <g transform="translate(108 281)"><g id="wheel-back"><use href="#wheel"/></g></g>
+            <g transform="translate(246 281)"><g id="wheel-front"><use href="#wheel"/></g></g>
+            <path d="M72 271q9-32 36-33 31 0 39 25m66-2q15-24 34-22 24 2 35 23" fill="none" stroke="#bd9a61" stroke-width="3.6" stroke-linecap="round"/>
+            <path id="leg-far" fill="none" stroke="#28372f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <g id="shoe-far"><path d="M-10-8h11q6 5 13 5l3 3h-27Z" fill="#362b23"/><path d="M-10 1h27" stroke="#b7a17e" stroke-width="1.5"/></g>
+            <path d="M108 281 148 226 167 281 108 281 222 238 148 226m19 55 55-43 24 43m-24-43 3-20" fill="none" stroke="#6b5137" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M108 281 148 226 167 281 108 281 222 238 148 226m19 55 55-43 24 43m-24-43 3-20" fill="none" stroke="#d1aa6c" stroke-width="4.6" stroke-linejoin="round"/>
+            <path d="M109 281 147 227m23 52 51-40m2 0 23 40" fill="none" stroke="#f1d6a2" stroke-width=".95"/>
+            <path d="M149 226v-13m76 20-2-18 11-2" fill="none" stroke="#c7a575" stroke-width="3.4"/>
+            <path d="M129 213q8-8 25-6l12 5q1 6-9 5h-24Z" fill="#51362a" stroke="#c09662"/>
+            <path d="M220 215q1-4 7-4h13" fill="none" stroke="#5e4836" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="m108 274 57-5m-57 18 57 6" fill="none" stroke="#453b2b" stroke-width="1.1"/>
+            <circle cx="166" cy="281" r="10" fill="#4f4937" stroke="#e2bf84" stroke-width="2"/>
+            <g transform="translate(166 281)"><g id="cranks">
+              <path d="M-15 0H15" stroke="#e8c990" stroke-width="2.7" stroke-linecap="round"/>
+              <circle r="4" fill="#b28b56" stroke="#ffe0a7" stroke-width="1.2"/>
+            </g></g>
+            <g id="pedal-far"><path d="M-6 1H9" stroke="#4a4032" stroke-width="4" stroke-linecap="round"/></g>
+            <g id="pedal-near"><path d="M-6 1H9" stroke="#554735" stroke-width="4" stroke-linecap="round"/><path d="M-6 0H9" stroke="#e1c79b"/></g>
+            <path id="leg-near" fill="none" stroke="#435045" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="leg-seam" fill="none" stroke="#a6ac91" stroke-opacity=".52" stroke-width="1" stroke-linejoin="round"/>
+            <g id="shoe-near"><path d="M-10-8h10q7 5 14 5l3 3-3 2H-9Z" fill="#49392c"/><path d="M-9 1h24" stroke="#e0cbac" stroke-width="1.4"/></g>
+
+            <g id="rider-body">
+              <path id="scarf-tail" fill="url(#scarf-ink)" stroke="#8e2d25" stroke-width=".8"/>
+              <path id="scarf-stitch" fill="none" stroke="#f5a57a" stroke-width=".7" stroke-dasharray="3 2"/>
+              <path d="M168 157q-7 7-18 15-10 14-10 32l-2 10q16 8 34 3l23-36q-8-17-20-20Z" fill="url(#jacket)" stroke="#1b332a" stroke-width="1.5"/>
+              <path d="M177 160 190 176l-11 23-6-24-7-12Z" fill="#f1e9d6"/>
+              <path d="m173 165 2 12-8 1 6 6-5 14m15-29 6 9-6 4" stroke="#779280" stroke-width="1.2" fill="none"/>
+              <path d="M143 204q9 4 17 1m-5 8 4-13" stroke="#83947e" opacity=".65" fill="none"/>
+              <path d="m171 148-3 14 14 6 5-13Z" fill="url(#face)" stroke="#845f4b" stroke-width=".7"/>
+              <path d="M172 119q11-8 22-2 9 3 11 12l1 8 5 7q1 2-2 3l-4 1-1 7q-2 7-9 7-10-2-15-8l-7-4-5-17Z" fill="url(#face)" stroke="#895d48" stroke-width="1.05"/>
+              <path d="M167 142q-8-8-6-18 2-11 16-15 12-4 23 2 7 4 7 15l-4-4q-7 2-16-1l-9 6-2 13-5 6Z" fill="#34352f" stroke="#2a3029" stroke-width="1.2"/>
+              <path d="M166 125q4-10 15-11 9-1 16 3" fill="none" stroke="#6f6a52" stroke-width="1.1" stroke-linecap="round"/>
+              <path d="M174 136q-6-4-7 2-1 6 6 8m31 4q-3 2-6 1m-6-17q4-2 8 0" fill="none" stroke="#845844" stroke-width="1" stroke-linecap="round"/>
+              <ellipse id="eye" cx="197" cy="139" rx="1.65" ry="1.45" fill="#393531"/>
+              <path d="M172 153q6 4 15 8l-3 7q-10-2-17-8Z" fill="#BC3B2C" stroke="#8c2b23"/>
+              <path d="M170 158q7 4 14 5" fill="none" stroke="#ec9477" stroke-width=".9"/>
+            </g>
+            <path id="arm-far" fill="none" stroke="#203d32" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="arm-near" fill="none" stroke="#365747" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M216 214l4 2m5 0 4 1" stroke="#fbefd6" stroke-width="4" stroke-linecap="round"/>
+            <path d="M220 214q5-3 7 1l-2 4-5-1Zm8-1q5-3 8 0l-1 4-5 1Z" fill="#dfb491" stroke="#855c46" stroke-width=".75"/>
+            <g id="bell-unit"><path d="M220 211h12q0-8-6-8t-6 8Z" fill="url(#brass)" stroke="#715133"/><circle cx="226" cy="202" r="1.1" fill="#7e5a38"/></g>
+            <g id="ring-waves" fill="none" stroke="#ffdb8a" stroke-width="1.8" stroke-linecap="round"><path d="M232 198q6 2 5 8m-3-12q10 2 10 12"/></g>
+            <path d="M229 221h47l-4 27h-38Z" fill="url(#weave)" stroke="#64462d" stroke-width="1.8"/>
+            <g transform="translate(233 210) rotate(-8)">
+              <rect width="12" height="19" rx="1.5" fill="#2e5145" stroke="#dbb77d"/><path d="M9 1v17" stroke="#d7cba9"/>
+              <text x="4.5" y="9.5" fill="#f8d993" font-size="5" font-family="Georgia,serif" text-anchor="middle">EN</text>
+              <path d="M4 3v-6l2 2" fill="none" stroke="#b9382c"/>
+            </g>
+            <g transform="translate(249 223) rotate(-36)">
+              <rect x="-3" y="-15" width="7" height="19" rx="2" fill="#ab3d30" stroke="#ecce91"/><path d="M-4-6h9m-5 0-3 6m3-6 3 5" stroke="#dcb97a" fill="none" stroke-width="1.2"/>
+            </g>
+            <path d="M263 224v-37" stroke="#6b553c" stroke-width="1.5"/>
+            <path id="sail-flag" fill="#e3be78" stroke="#866442" stroke-width=".7"/>
+            <path d="M229 222h47m-43 20 39-1" stroke="#e5be83" stroke-width="1.6"/>
+          </g>
+          <g id="speed-wind" stroke="#fff4d9" opacity="0" stroke-width="1.1" stroke-linecap="round">
+            <path d="M22 181h29m-15 15h39m223 50h35m-15 11h28m-284 40h-27"/>
+          </g>
+        </svg>
+        <span class="bell-bubble" id="bell-bubble" role="status" hidden>叮铃铃！</span>
+      </div>
+      <div class="route" id="route" role="progressbar" aria-label="骑行进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="route-track"></div><div class="route-fill" id="route-fill"></div>
+        <span class="route-pin" style="left:25%"><small>申报</small></span>
+        <span class="route-pin" style="left:55%"><small>推荐</small></span>
+        <span class="route-pin" style="left:85%"><small>评审</small></span>
+        <span class="route-pin" style="left:100%"><small>⚑ 渡口</small></span>
+      </div>
+      <p class="ride-caption" id="ride-caption" role="status">出发！车筐里装好英文书、喜报卷轴和小帆旗——调调速度、按按铃、换换天色，一路骑去新锐渡口吧。</p>
+      <div class="ride-controls metal">
+        <div class="ride-row">
+          <button id="ride-toggle" type="button" data-click>暂停</button>
+          <button id="ring" type="button" aria-label="按铃：叮铃铃">🔔 叮铃铃</button>
+          <div class="sky-switch" role="group" aria-label="切换天色">
+            <button type="button" data-sky="day" aria-pressed="true">☀ 白天</button>
+            <button type="button" data-sky="dusk" aria-pressed="false">🌇 黄昏</button>
+            <button type="button" data-sky="night" aria-pressed="false">☾ 夜晚</button>
+          </div>
+        </div>
+        <div class="speed-head"><label for="speed">骑行速度</label><output id="speed-output" for="speed">稳步前行 · 1.0×</output></div>
+        <input id="speed" type="range" min="0.2" max="2.3" step="0.1" value="1" aria-valuetext="稳步前行 1.0×">
+        <div class="speed-ends"><span>0.2× 慢赏</span><span>2.3× 疾风</span></div>
+      </div>
+      <button type="button" class="main-action" id="to-sail" data-click hidden>停好单车，去渡口扬帆 →</button>
+    </section>
+
+    <section class="screen" id="sail" tabindex="-1" aria-labelledby="sail-title" hidden>
+      <header class="head">
+        <p class="kicker">Voice · Set Sail</p>
+        <h2 class="heading" id="sail-title">新锐扬帆渡口</h2>
+      </header>
+      <div class="voice-cards">
+        <article class="voice-card" id="passive">
+          <h3>Passive Voice</h3><small>平日里的被动语态</small>
+          <p class="verb">Be scheduled · Be called on · Be kept busy</p>
+          <p>平日里，您总被课表、晚自习、班务和消息推着走</p>
+        </article>
+        <article class="voice-card">
+          <h3>Active Voice</h3><small>今日的主动语态</small>
+          <p class="verb">Set sail · Chase the light · Own the moment</p>
+          <p>但今天，请把句子的主语还给自己</p>
+        </article>
+      </div>
+      <button class="sail-track" id="sail-track" type="button" aria-label="向右推帆，从被动切入主动，亦可轻点">
+        <svg viewBox="0 0 360 103" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M16 45q32-22 69-6t66 0 71-4 69 3 49-4" fill="none" stroke="#ad8957" stroke-width="12" opacity=".6"/>
+          <path d="M16 43q32-22 69-6t66 0 71-4 69 3 49-4" fill="none" stroke="url(#brass)" stroke-width="6"/>
+          <path d="M5 61q25-9 50 0t52 0 52 0 52 0 52 0 52 0 39-4M0 69q27-8 53 0t52 0 52 0 52 0 52 0 52 0 47 0" fill="none" stroke="#9aa874" opacity=".42"/>
+          <circle cx="20" cy="43" r="10" fill="#584a33" stroke="#d1a96d"/><circle cx="338" cy="31" r="11" fill="#644b34" stroke="#efc98b"/>
+          <path d="m334 31 3 3 6-7" stroke="#f4d3a0" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="sail-thumb"><svg viewBox="0 0 65 58" aria-hidden="true">
+          <path d="M15 38 40 7l-4 30Zm25-25 13 25H39Z" fill="currentColor" stroke="#f6cd97" stroke-width="1.4"/>
+          <path d="m5 39 56 1-14 13H21Z" fill="#a43a2c" stroke="#f5d0a0" stroke-width="1.2"/>
+          <path d="m11 41 20 8 17-8" fill="none" stroke="#f2b586" stroke-width=".9"/>
+        </svg></span>
+        <span class="rail-label">向右推帆，从被动切入主动 ＞＞＞</span>
+      </button>
+      <div class="beacon" id="beacon" hidden>
+        <p>闹完啦，现在认真说声恭喜。</p>
+        <button type="button" id="beacon-key" aria-label="长按一秒点亮今日航标，亦可轻点">
+          <svg viewBox="0 0 180 180" aria-hidden="true">
+            <defs><radialGradient id="halo-fill"><stop stop-color="#cca15e" stop-opacity=".08"/><stop offset=".78" stop-color="#cca15e" stop-opacity=".12"/><stop offset="1" stop-color="#cca15e" stop-opacity="0"/></radialGradient></defs>
+            <circle cx="90" cy="90" r="82" fill="url(#halo-fill)" id="halo"/>
+            <g class="beams" fill="#ffda8a"><path d="m91 92-72-52 24-9Zm1 0 57-74 13 20Zm0 1 83 6-14 20Z"/></g>
+            <circle cx="90" cy="90" r="79" fill="none" stroke="#9a7950" stroke-width="1.2"/>
+            <circle cx="90" cy="90" r="79" fill="none" stroke="#ffe3a2" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" id="beacon-ring"/>
+            <use href="#light-sail" x="29" y="29" width="122" height="122" id="beacon-mark"/>
+          </svg>
+        </button>
+        <p id="hold-instruction">长按 1 秒，点亮今日航标（轻点亦可）</p>
+        <p class="oath" id="oath" role="status" aria-label="新锐扬帆，育人逐光。" hidden></p>
+      </div>
+    </section>
+
+    <section class="screen musicbox-screen" id="musicbox" tabindex="-1" aria-labelledby="music-title" hidden>
+      <header class="head">
+        <p class="kicker">新锐扬帆，育人逐光。</p>
+        <h2 class="heading" id="music-title">逐光八音盒</h2>
+      </header>
+      <div class="wave-box metal">
+        <p>Sincerity Resonance · 致王老师的逐光旋律</p>
+        <canvas id="wave" role="img" aria-label="双层金色音律波形"></canvas>
+      </div>
+      <div class="bookmarks" id="bookmarks" aria-label="三枚护嗓歇脚书签">
+        <article class="bookmark"><strong>护嗓润喉签</strong><p>站讲台辛苦，课间记得喝口温水，护好嗓子。</p></article>
+        <article class="bookmark"><strong>早点歇息签</strong><p>带班操心多，忙完正事少熬夜，多歇歇眼睛。</p></article>
+        <article class="bookmark"><strong>常来问候签</strong><p>以前的学生一直记着您的好，有机会定回校当面道喜。</p></article>
+      </div>
+      <p class="sub">用手指从左向右轻轻划过（或逐根轻点）这 5 根铜齿，奏响启信旋律。</p>
+      <div class="comb" id="comb" role="group" aria-label="逐光八音盒五根铜齿">
+        <button type="button" class="tooth" style="--i:0" data-tooth="0" aria-pressed="false"><b>Light</b><small>逐光</small></button>
+        <button type="button" class="tooth" style="--i:1" data-tooth="1" aria-pressed="false"><b>Warmth</b><small>温润</small></button>
+        <button type="button" class="tooth" style="--i:2" data-tooth="2" aria-pressed="false"><b>Guide</b><small>引路</small></button>
+        <button type="button" class="tooth" style="--i:3" data-tooth="3" aria-pressed="false"><b>Sail</b><small>扬帆</small></button>
+        <button type="button" class="tooth" style="--i:4" data-tooth="4" aria-pressed="false"><b>Shine</b><small>生辉</small></button>
+      </div>
+      <div class="melody-note" id="melody-note" role="status" hidden>
+        <em>Five notes for a bright new chapter.</em>
+        <p>五声已齐，三份叮嘱收好——请伴着余韵，拆阅这封认真的正式祝贺信。</p>
+      </div>
+      <button type="button" class="main-action" id="to-letter" data-click hidden>展开正式祝贺长信 →</button>
+    </section>
+
+    <section class="screen" id="transition" tabindex="-1" aria-label="祝贺信正在展卷" hidden>
+      <div class="unroll" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><use href="#light-sail"/></svg>
+        <div class="folded-bookmarks"></div><div class="folded-bookmarks"></div><div class="folded-bookmarks"></div>
+      </div>
+    </section>
+
+    <section class="screen final-screen" id="finale" tabindex="-1" aria-labelledby="letter-title" hidden>
+      <article class="letter">
+        <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#fiber)"/></svg>
+        <svg class="crest" viewBox="0 0 100 100" aria-hidden="true"><use href="#light-sail"/></svg>
+        <p class="dateline">2026年12月22日 · 山东省实验中学德润校区</p>
+        <h2 id="letter-title">热烈祝贺王喆老师入选济南市“新锐班主任”市级人选名单</h2>
+        <blockquote>“新锐扬帆，育人逐光。”</blockquote>
+        <div class="prose">
+          <p>王老师好：</p>
+          <p>前面借着封条、开关和几个英语课堂的行业小梗逗您一乐，现在收起玩笑，认认真真、端端正正地给您道一声祝贺！</p>
+          <p>今天刷到学校公众号发出的喜报，看到您经个人申报、区县教体局和直属学校推荐，再通过市级专家评审，成功入选了济南市“新锐班主任”建设活动市级人选名单。虽然这只是入选市级人选名单、是新航程的起点而不是终点，但能在一轮轮严谨的推荐和评审里脱颖而出，这份认可本身就已经特别扎实、特别有分量。我在大学这边看到推送，由衷地替您高兴！</p>
+          <p>升入大一这一阵子，离开高中那段紧锣密鼓的日子再回头看，反而比当年更明白，遇到一位认真负责的好老师和好班主任是多么难得的事。讲台上的悉心讲授、平日里对班级的细致牵挂，还有您在琐碎忙碌中依然保持的那份稳当与耐心，安安稳稳地托着我们走过了高中很关键的一段路。当时身在教室里总觉得一切习以为常，走远一点才发现，您当年教给我们的东西、给过的提醒和鼓励，其实一直悄悄留在生活里。真心谢谢您当年的教导与包容！</p>
+          <p>学校文章里写着“新锐扬帆，育人逐光”，我觉得这八个字送给您再贴切不过。当班主任既要操心大事小情，又要顾着每个学生的状态，真心很耗心力。今天为您迎来这样一个闪亮的新起点喝彩，愿您接下来的每一步都顺风顺水、步履笃定；也想以老学生的身份多嘱咐一句——忙着带班、备课、关心大家之余，一定照顾好自己，少熬夜，平时多歇歇嗓子和眼睛。</p>
+          <p>等以后有机会回济南、回学校，我一定去看您，当面再把这声“恭喜”和“谢谢”好好说一遍。</p>
+          <p><span class="english">May your new voyage stay bright, steady, and always in the Present Continuous.</span><br>（愿您的新航程明亮、笃定，永远处于“现在进行时”。）</p>
+          <p>祝王老师教安顺遂，工作舒心，新锐启航，一路有光！</p>
+        </div>
+        <div class="signature">
+          <div><p class="sign">您的学生 敬上</p><time datetime="2026-12-22">2026年12月22日</time></div>
+          <button type="button" id="stamp" class="stamp-button" aria-label="轻点落印：已阅 · 逐光">
+            <span id="stamp-text">轻点落印<br>已阅 · 逐光</span><svg id="stamp-art" viewBox="0 0 70 70" aria-hidden="true" hidden><use href="#red-stamp"/></svg>
+          </button>
+        </div>
+        <p class="letter-foot">要是前面那几个机关把您逗笑了，欢迎微信回我一句——祝王老师今天心情超好！</p>
+        <p class="completion" id="completion"></p>
+        <div class="final-actions">
+          <button type="button" class="main-action" id="show-poster">生成一屏典藏截图卡</button>
+          <button type="button" class="quiet-action" id="restart" data-click>重温机关</button>
+          <button type="button" id="replay">♪ 重听八音盒尾奏</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="bubble" id="bubble" role="status" aria-live="polite" hidden></div>
+  <div class="overlay" id="skip-modal" role="dialog" aria-modal="true" aria-labelledby="skip-title" aria-describedby="skip-message" hidden>
+    <div class="confirm">
+      <h2 id="skip-title">直接看祝贺信？</h2>
+      <p id="skip-message">王老师别急着合上教案呀！后面藏着正经的祝贺信呢，就差几十秒～</p>
+      <button type="button" class="quiet-action" id="stay" data-click>好吧，继续玩</button>
+      <button type="button" class="main-action" id="take-shortcut">真有点忙，直接看祝贺</button>
+    </div>
+  </div>
+  <div class="poster-layer" id="poster" role="dialog" aria-modal="true" aria-label="一屏典藏截图卡，轻点任意处返回长信" tabindex="0" hidden>
+    <p class="poster-tip" id="poster-tip" role="status">手机截屏即可保存纪念 · 轻点任意处返回长信</p>
+    <article class="poster-card">
+      <header>
+        <svg class="poster-crest" viewBox="0 0 100 100" aria-hidden="true"><use href="#light-sail"/></svg>
+        <p class="dateline">2026.12.22·山东省实验中学德润校区</p>
+      </header>
+      <h2>热烈祝贺王喆老师入选济南市‘新锐班主任’市级人选名单</h2>
+      <blockquote>“新锐扬帆，育人逐光。”</blockquote>
+      <div class="poster-badges"><span>雷达暂休</span><span>Present Continuous</span><span>扬帆逐光</span></div>
+      <p class="poster-excerpt">经个人申报、区县教体局和直属学校推荐、市级专家评审，迎来新航程的精彩起航。感恩当年讲台上的教导与陪伴，愿王老师前路明亮笃定，永远处于‘现在进行时’。</p>
+      <p class="poster-english">May your new voyage stay bright, steady, and always in the Present Continuous.</p>
+      <footer class="poster-sign">
+        <p>您的学生 敬贺 · 2026年12月22日</p>
+        <svg id="poster-seal" viewBox="0 0 70 70" role="img" aria-label="已阅 · 逐光" hidden><use href="#red-stamp"/></svg>
+        <svg class="foil" id="poster-foil" viewBox="0 0 100 100" aria-hidden="true"><use href="#light-sail"/></svg>
+      </footer>
+    </article>
+  </div>
+</div>
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const setShown = (node, visible) => node.toggleAttribute("hidden", !visible);
+const shown = (id, visible) => setShown($(id), visible);
+const text = (id, value) => { $(id).textContent = value; };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const TAU = Math.PI * 2;
+const F = { C4:261.63, G4:392, B4:493.88, C5:523.25, Cs5:554.37, D5:587.33, E5:659.25, G5:783.99, A5:880, B5:987.77, C6:1046.5, Fs6:1479.98 };
+
+class SoundEngine {
+  constructor() {
+    this.isMuted = false;
+    this.slots = Array.from({length:16}, () => new Set());
+    this.wind = {};
+    this.charge = [];
+    this.lastTear = this.lastBell = -Infinity;
+  }
+  unlockAudio() {
+    if (this.ctx) {
+      if (this.ctx.state !== "running" && !document.hidden) this.ctx.resume().catch(() => {});
+      return;
+    }
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!Context) return;
+    try {
+      const ctx = this.ctx = new Context();
+      this.bus = ctx.createGain();
+      const lowPass = ctx.createBiquadFilter();
+      lowPass.type = "lowpass";
+      lowPass.frequency.value = 7500;
+      lowPass.Q.value = .55;
+      const compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.value = -23;
+      compressor.knee.value = 22;
+      compressor.ratio.value = 4;
+      compressor.attack.value = .003;
+      compressor.release.value = .19;
+      this.master = ctx.createGain();
+      this.master.gain.value = this.isMuted ? .0001 : .28;
+      this.analyser = ctx.createAnalyser();
+      this.analyser.fftSize = 512;
+      this.bus.connect(lowPass);
+      lowPass.connect(compressor);
+      compressor.connect(this.master);
+      this.master.connect(ctx.destination);
+      this.master.connect(this.analyser);
+      this.makeNoise();
+      const wake = ctx.createBufferSource();
+      wake.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+      wake.connect(this.bus);
+      wake.onended = () => wake.disconnect();
+      wake.start();
+      ctx.resume().catch(() => {});
+    } catch {
+      if (this.ctx) this.ctx.close().catch(() => {});
+      this.ctx = null;
+    }
+  }
+  makeNoise() {
+    const ctx = this.ctx;
+    this.white = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    this.pink = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const white = this.white.getChannelData(0);
+    const pink = this.pink.getChannelData(0);
+    let a=0, b=0, c=0, d=0, e=0, f=0, g=0;
+    for (let i=0; i<white.length; i++) {
+      const x = white[i] = Math.random()*2-1;
+      a=.99886*a+x*.0555179; b=.99332*b+x*.0750759; c=.969*c+x*.153852;
+      d=.8665*d+x*.3104856; e=.55*e+x*.5329522; f=-.7616*f-x*.016898;
+      pink[i]=(a+b+c+d+e+f+g+x*.5362)*.11;
+      g=x*.115926;
+    }
+  }
+  ramp(param, value, now, seconds) {
+    if (param.cancelAndHoldAtTime) param.cancelAndHoldAtTime(now);
+    else {
+      const current = param.value;
+      param.cancelScheduledValues(now);
+      param.setValueAtTime(current, now);
+    }
+    param.linearRampToValueAtTime(value, now + seconds);
+  }
+  mute(value) {
+    this.isMuted = value;
+    if (this.ctx) this.ramp(this.master.gain, value ? .0001 : .28, this.ctx.currentTime, .04);
+  }
+  voice(options) {
+    if (!this.ctx || this.isMuted || document.hidden) return null;
+    const ctx = this.ctx;
+    const start = Math.max(ctx.currentTime, options.at ?? ctx.currentTime + (options.offset || 0));
+    const span = options.span || .1;
+    const hold = options.hold || false;
+    const end = hold ? Infinity : start + span + .012;
+    const slot = this.slots.find(lane => [...lane].every(v => v.end <= start || v.start >= end));
+    if (!slot) return null;
+    let source;
+    if (options.color) {
+      source = ctx.createBufferSource();
+      source.buffer = this[options.color];
+      source.loop = hold;
+    } else {
+      source = ctx.createOscillator();
+      source.type = options.type || "sine";
+      source.frequency.setValueAtTime(options.freq, start);
+      if (options.to) source.frequency.exponentialRampToValueAtTime(options.to, start + span);
+      source.detune.value = options.detune || 0;
+    }
+    const amp = ctx.createGain();
+    const floor = .0001;
+    amp.gain.setValueAtTime(floor, start);
+    amp.gain.exponentialRampToValueAtTime(Math.max(floor, options.gain), start + (hold ? .05 : .003));
+    if (!hold) amp.gain.exponentialRampToValueAtTime(floor, start + span);
+    let filter;
+    if (options.cut) {
+      filter = ctx.createBiquadFilter();
+      filter.type = options.mode || "lowpass";
+      filter.Q.value = options.q ?? .75;
+      filter.frequency.setValueAtTime(options.cut, start);
+      if (options.sweep) filter.frequency.exponentialRampToValueAtTime(options.sweep, start + span);
+      source.connect(filter);
+      filter.connect(amp);
+    } else source.connect(amp);
+    amp.connect(this.bus);
+    const record = {source,amp,filter,start,end,group:options.group};
+    slot.add(record);
+    source.onended = () => {
+      slot.delete(record);
+      source.disconnect();
+      filter?.disconnect();
+      amp.disconnect();
+    };
+    if (options.color) source.start(start, Math.random()*.32);
+    else source.start(start);
+    if (!hold) source.stop(end);
+    return record;
+  }
+  stop(record, seconds) {
+    if (!this.ctx || !record) return;
+    const now = this.ctx.currentTime;
+    if (record.end <= now) return;
+    if (record.start > now) {
+      record.end = now;
+      record.source.stop(now);
+      return;
+    }
+    this.ramp(record.amp.gain, .0001, now, seconds);
+    record.end = now + seconds + .006;
+    record.source.stop(record.end);
+  }
+  stopGroup(group, seconds = .04) {
+    if (!this.ctx) return;
+    for (const slot of this.slots) for (const voice of slot) {
+      if (!group || group === voice.group) this.stop(voice, seconds);
+    }
+  }
+  stopAll() {
+    this.stopGroup();
+    this.wind = {};
+    this.charge = [];
+  }
+  tone(freq, span, gain, offset = 0, type = "sine", options = {}) {
+    return this.voice({freq,span,gain,offset,type,...options});
+  }
+  noise(span, gain, offset, options) {
+    return this.voice({color:"white",span,gain,offset,...options});
+  }
+  playUiClick() {
+    this.tone(620,.032,.13);
+    this.tone(620,.023,.03,0,"triangle");
+  }
+  playBubble() { this.tone(480,.07,.105,0,"sine",{to:760}); }
+  playChalkKnock() {
+    for (const at of [0,.11]) this.tone(310,.048,.14,at,"triangle",{cut:920});
+  }
+  playTearTick(p) {
+    const now = performance.now();
+    if (now-this.lastTear < 38) return;
+    this.lastTear = now;
+    this.noise(.035,.22+p*.04,0,{mode:"bandpass",cut:2320+160*Math.random(),q:2.2});
+  }
+  playTearFinish() {
+    this.noise(.18,.34,0,{mode:"bandpass",cut:1800,sweep:3200,q:1.45});
+    this.noise(.22,.25,.13,{color:"pink",cut:1150,sweep:440});
+  }
+  playElasticBack() { this.tone(260,.09,.19,0,"triangle",{to:190,cut:1150}); }
+  playSwitchToggle(isOff) {
+    if (!isOff) {
+      this.tone(880,.06,.16);
+      this.tone(520,.11,.15,.6,"sine",{to:380,group:"switch"});
+      return;
+    }
+    for (const at of [0,.016]) {
+      this.noise(.01,.27,at,{mode:"highpass",cut:3200});
+      this.tone(265,.049,.15,at,"square",{cut:710});
+    }
+  }
+  playGaugeDrop(level) {
+    const pitch = level === 66 ? 320 : level === 33 ? 260 : 210;
+    this.tone(pitch,.18,.16,0,"sine",{to:pitch*.73});
+    if (level === 0) {
+      this.playMusicBoxNote(F.E5,.56,.12,.34);
+      this.playMusicBoxNote(F.G5,.62,.20,.45);
+    }
+  }
+  playPaperSlide() {
+    this.noise(.14,.23,0,{mode:"bandpass",cut:1500,q:1.25});
+    this.tone(312,.037,.08,.105,"triangle");
+  }
+  playCardFlip() { this.noise(.11,.24,0,{color:"pink",mode:"bandpass",cut:1750,q:.9}); }
+  playWrongNudge(index) {
+    const notes = index ? [F.D5,F.B4] : [F.E5,F.Cs5];
+    notes.forEach((note,i) => this.tone(note,.155,.13,.035+i*.085,"triangle",{cut:1800}));
+    this.tone(140,.04,.095,.12);
+  }
+  playCorrectChime() {
+    [F.C5,F.E5,F.G5].forEach((note,i) => this.playMusicBoxNote(note,.73,i*.055,.48));
+  }
+  playSplitFlapSequence() {
+    for (let i=0; i<5; i++) {
+      const at = i*.082, last = i===4;
+      this.noise(.018,.24+Math.random()*.07,at,{mode:"bandpass",cut:1600,q:1.4});
+      this.tone(240,last ? .115 : .043,last ? .19 : .10,at,"triangle",{cut:1250});
+    }
+  }
+  playLeverRatchet(step, offset = 0) {
+    this.tone(900+(step-1)*166,.018,.19,offset,"triangle");
+    if (step===4) {
+      this.tone(180,.045,.19,offset+.016);
+      this.noise(.045,.26,offset+.016,{mode:"bandpass",cut:600,q:1.5});
+    }
+  }
+  playCapsuleDrop() {
+    this.tone(420,.1,.23);
+    this.tone(340,.09,.18,.075);
+  }
+  playCapsuleCrack(isSpecial) {
+    this.noise(.025,.27,0,{mode:"highpass",cut:2200});
+    if (isSpecial) [F.C5,F.E5,F.G5].forEach((note,i) => this.playMusicBoxNote(note,.75,.022+i*.07,.45));
+    else this.tone(680,.09,.18,.013,"sine",{to:920});
+  }
+  breeze(key, cut, gain, release) {
+    if (cut===null) {
+      this.stop(this.wind[key], release);
+      this.wind[key] = null;
+      return;
+    }
+    if (!this.ctx || this.isMuted || document.hidden) return;
+    const record = this.wind[key];
+    if (!record) {
+      this.wind[key] = this.voice({color:"pink",cut,gain,hold:true,group:key});
+    } else {
+      const now = this.ctx.currentTime;
+      this.ramp(record.filter.frequency,cut,now,.09);
+      this.ramp(record.amp.gain,gain,now,.09);
+    }
+  }
+  updateSailWind(p, v) {
+    this.breeze("sail",p===null ? null : 350+750*p,.035+.04*clamp(v),.08);
+  }
+  startBeaconCharge() {
+    this.cancelBeaconCharge();
+    this.charge = [F.C4,F.G4].flatMap(note => [
+      this.voice({freq:note,gain:.013,hold:true,cut:300,detune:-4,group:"charge"}),
+      this.voice({freq:note,gain:.008,hold:true,cut:300,detune:4,type:"triangle",group:"charge"})
+    ]).filter(Boolean);
+  }
+  updateBeaconCharge(p) {
+    if (!this.ctx) return;
+    for (const note of this.charge) {
+      this.ramp(note.filter.frequency,300+1300*p,this.ctx.currentTime,.045);
+      this.ramp(note.amp.gain,.012+.075*p*p,this.ctx.currentTime,.045);
+    }
+  }
+  cancelBeaconCharge() {
+    for (const note of this.charge) this.stop(note,.18);
+    this.charge = [];
+  }
+  playBeaconBloom() {
+    [F.C4,F.G4,F.D5,F.E5,F.G5].forEach((note,i) => this.tone(note,1.5,.16,i*.035,"sine",{group:"bloom"}));
+  }
+  playBikeBell(taps = 2, offset = 0) {
+    const now = performance.now();
+    if (now-this.lastBell<52 && !offset) return;
+    this.lastBell=now;
+    for (let i=0; i<taps; i++) {
+      const at = offset+i*.085;
+      this.tone(1860,.52,.19,at);
+      this.tone(3720,.32,.058,at);
+      this.tone(5140,.24,.025,at);
+    }
+  }
+  playBikePedalTick(speed) {
+    this.noise(.007,.074*clamp(speed,.35,1.6),0,{mode:"highpass",cut:3800,group:"pedal"});
+    this.tone(190,.021,.037,0,"triangle",{group:"pedal"});
+  }
+  updateBikeWind(speed) {
+    const p=clamp((speed-.2)/2.1);
+    this.breeze("bike",260+1090*p,.015+.05*p,.18);
+  }
+  stopBikeWind() { this.breeze("bike",null,0,.18); }
+  playSkySwitch(mode) {
+    if (mode==="night") {
+      this.playMusicBoxNote(F.B5,.45,0,.25);
+      this.playMusicBoxNote(F.Fs6,.40,.12,.20);
+    } else if (mode==="dusk") {
+      this.tone(F.E5,.2,.12,0,"triangle",{cut:1400});
+      this.tone(440,.20,.13,.12,"triangle",{cut:1400});
+    } else {
+      this.tone(F.G5,.20,.14);
+      this.tone(F.C6,.20,.13,.12);
+    }
+  }
+  playMilestonePing(i) { this.playMusicBoxNote([F.C5,F.E5,F.G5][i],.60,0,.48); }
+  playBikeArrive() {
+    this.noise(.18,.26,0,{color:"pink",mode:"bandpass",cut:1400,sweep:450});
+    this.playBikeBell(1,.17);
+    [F.C5,F.E5,F.G5,F.C6].forEach((note,i)=>this.playMusicBoxNote(note,.62,.14+i*.075,.355));
+  }
+  playMusicBoxNote(freq, vel = 1, offset = 0, span = 1.1, options = {}) {
+    const gain=.24*vel;
+    this.tone(freq,span,gain,offset,"sine",options);
+    this.tone(freq*2,Math.min(span,.72),gain*.18,offset,"triangle",options);
+    this.tone(freq*2.76,.045,gain*.06,offset,"sine",options);
+  }
+  playBookmarkSlide() { this.noise(.05,.21,0,{color:"pink",mode:"bandpass",cut:1800,q:1.05}); }
+  playThemeMelody() {
+    this.stopGroup("theme",.035);
+    if (!this.ctx || this.isMuted) return;
+    const start=this.ctx.currentTime+.045;
+    const pitches=[F.C5,F.D5,F.E5,F.G5,F.A5,F.G5,F.E5,F.D5,F.E5,F.G5,F.A5,F.C6];
+    const times=[0,.38,.75,1.09,1.46,1.78,2.08,2.39,2.69,2.99,3.31,3.70];
+    const at = time => ({at:start+time,group:"theme"});
+    pitches.forEach((note,i)=>this.playMusicBoxNote(note,.72,0,i===11 ? 1.8 : .96,at(times[i])));
+    const chords=[[130.81,196,F.C4],[98,146.83,196],[110,164.81,220],[87.31,130.81,174.61]];
+    chords.forEach((chord,i)=>{
+      chord.forEach((note,j)=>this.tone(note,.54,.077,0,"sine",at(i*.88+j*.19)));
+    });
+    [F.E5,F.C5].forEach(note=>this.playMusicBoxNote(note,.43,0,1.8,at(3.70)));
+  }
+  playStamp() {
+    this.tone(160,.075,.37,0,"sine",{to:65});
+    this.noise(.038,.19,0,{color:"pink",cut:440});
+    this.playMusicBoxNote(F.C6,.28,.09,.38);
+  }
+  playPosterSwitch() {
+    this.noise(.16,.23,0,{color:"pink",mode:"bandpass",cut:780,sweep:1850});
+    this.playMusicBoxNote(F.E5,.26,.08,.26);
+    this.playMusicBoxNote(F.C6,.20,.10,.26);
+  }
+}
+
+const audio = new SoundEngine();
+for (const type of ["pointerdown","touchstart","keydown"]) {
+  document.addEventListener(type,event=>{
+    if (event.isTrusted) audio.unlockAudio();
+  },{capture:true,passive:true});
+}
+
+const device = $("device"), stage = $("stage");
+const scenes = ["envelope","console","gacha","tense","bicycle","sail","musicbox","finale"];
+const pages = all(".screen"), bars = all("#steps i");
+const switches = all("[data-switch]"), cards = all("[data-card]"), teeth = all(".tooth");
+const bookmarks = all(".bookmark"), flapCells = all(".flap-row span");
+const jobs = [], dragCleanups = [];
+const fresh = () => ({
+  scene:"envelope", sealProgress:0, opened:false, switches:[true,true,true], returning:new Set(), gaugeValue:100,
+  capsuleIndex:0, capsuleStage:"ready", leverPull:0, glassTaps:[], flippedCards:[false,false], tenseSolved:false,
+  sailStage:"slide", sailProgress:0, holdProgress:0, hold:null,
+  skipped:false, stamped:false, viewMode:"letter",
+  bike:{
+    playing:true,speed:1,sky:"day",progress:0,arrived:false,distance:0,wheel:0,pedal:0,brake:0,
+    passed:[false,false,false],bells:[],skies:[],slow:0,paused:0,full:0,pedalAt:0,windAt:0,
+    blinkAt:3000,blinkStart:-1000,sign:-1,percent:-1
+  },
+  music:{played:new Set(),bookmarksShown:0,last:-1,repeats:0,melodyPlayed:false,began:0,energy:0,pointer:null,tooth:-1}
+});
+let state=fresh(), elapsed=0, idleAt=0, bubbleUntil=0, raf=0, previous=0, posterUntil=0;
+let modalFrom=null, blankTaps=[], lastKnock=-Infinity, bellUntil=0, dustPhase=0;
+const jokes=new Map();
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function after(ms, fn) {
+  jobs.push({time:elapsed+ms,fn});
+  jobs.sort((a,b)=>a.time-b.time);
+}
+function animate(node, name) {
+  node.classList.remove(name);
+  void node.getBoundingClientRect();
+  node.classList.add(name);
+}
+function activity() {
+  idleAt=elapsed;
+  device.classList.remove("idle");
+}
+function say(message, duration=2650, sound=true) {
+  text("bubble",message);
+  shown("bubble",true);
+  animate($("bubble"),"pop");
+  bubbleUntil=elapsed+duration;
+  if (sound) audio.playBubble();
+}
+function joke(key, message) {
+  if (elapsed-(jokes.get(key) ?? -Infinity)<5400) return;
+  jokes.set(key,elapsed);
+  say(message,3300);
+}
+function go(name) {
+  if (state.scene==="bicycle") {
+    audio.stopBikeWind();
+    audio.stopGroup("pedal");
+  }
+  if (state.scene==="sail") {
+    audio.updateSailWind(null,0);
+    audio.cancelBeaconCharge();
+    state.hold=null;
+  }
+  if (state.scene==="musicbox") clearCombPointer();
+  dragCleanups.forEach(fn=>fn());
+  jobs.length=0;
+  jokes.clear();
+  shown("bubble",false);
+  elapsed=idleAt=bubbleUntil=0;
+  blankTaps=[];
+  device.classList.remove("idle");
+  device.dataset.scene=state.scene=name;
+  pages.forEach(page=>setShown(page,page.id===name));
+  const page=$(name);
+  page.scrollTop=0;
+  page.focus({preventScroll:true});
+  animate(page,"enter");
+  const index=name==="transition" ? 7 : scenes.indexOf(name);
+  $("page-number").value=String(index+1)+" / 8";
+  bars.forEach((bar,i)=>{
+    bar.classList.toggle("done",i<index);
+    bar.classList.toggle("now",i===index);
+  });
+  shown("skip-top",name!=="envelope" && name!=="finale");
+  if (name==="console") {
+    const needle=$("needle");
+    needle.style.transition="none";
+    needle.style.setProperty("--angle","-78deg");
+    after(36,()=>{needle.style.removeProperty("transition"); renderGauge();});
+  }
+  if (name==="gacha") animate($("machine"),"entering");
+  if (name==="bicycle") paintBike(1);
+  if (name==="finale") {
+    text("completion",state.skipped ? "已通过快速通道拆阅贺信 · 扬帆逐光"
+      : "今日校准已完成 · 雷达暂休 · 现在进行时 · 扬帆逐光");
+  }
+}
+function openSkip(event) {
+  if (modalFrom || state.viewMode==="poster") return;
+  modalFrom=event.currentTarget;
+  shown("skip-modal",true);
+  stage.inert=$("toolbar").inert=true;
+  audio.stopBikeWind();
+  audio.updateSailWind(null,0);
+  $("stay").focus();
+}
+function closeSkip(restore=true) {
+  shown("skip-modal",false);
+  stage.inert=$("toolbar").inert=false;
+  const previousFocus=modalFrom;
+  modalFrom=null;
+  if (restore) previousFocus?.focus({preventScroll:true});
+  activity();
+}
+$("skip-start").addEventListener("click",openSkip);
+$("skip-top").addEventListener("click",openSkip);
+$("stay").addEventListener("click",()=>closeSkip());
+$("take-shortcut").addEventListener("click",()=>{
+  closeSkip(false);
+  audio.stopAll();
+  audio.playUiClick();
+  state.skipped=true;
+  go("finale");
+});
+$("sound").addEventListener("click",()=>{
+  audio.mute(!audio.isMuted);
+  $("sound").setAttribute("aria-pressed",String(!audio.isMuted));
+  $("sound").firstElementChild.textContent=audio.isMuted ? "静" : "声";
+  if (!audio.isMuted) {
+    audio.playUiClick();
+    if (state.hold) audio.startBeaconCharge();
+  }
+});
+device.addEventListener("pointerdown",activity,{passive:true});
+device.addEventListener("keydown",event=>{
+  activity();
+  if (modalFrom && event.key==="Escape") closeSkip();
+  if (modalFrom && event.key==="Tab") {
+    event.preventDefault();
+    (document.activeElement===$("stay") ? $("take-shortcut") : $("stay")).focus();
+  }
+});
+device.addEventListener("click",event=>{
+  if (event.target.closest("button[data-click]")) audio.playUiClick();
+  if (modalFrom || state.viewMode==="poster" || event.target.closest("button,input,a,.letter,.confirm")) return;
+  const now=performance.now();
+  blankTaps=blankTaps.filter(t=>now-t<1300);
+  blankTaps.push(now);
+  if (blankTaps.length>=4 && now-lastKnock>8000) {
+    blankTaps=[];
+    lastKnock=now;
+    audio.playChalkKnock();
+    say("高频轻敲检测——王老师，您这是习惯性在敲黑板划重点吗？",1800,false);
+  }
+});
+
+function drag(button, axis, accept, draw, release, activate) {
+  let pointer=null, begin=0, length=1, progress=0, movement=0;
+  const coord=event=>axis==="x" ? event.clientX : event.clientY;
+  function clean() {
+    const id=pointer;
+    pointer=null;
+    button.classList.remove("dragging");
+    if (id!==null && button.hasPointerCapture(id)) button.releasePointerCapture(id);
+  }
+  dragCleanups.push(clean);
+  button.addEventListener("pointerdown",event=>{
+    if (event.button!==0 || pointer!==null || !accept()) return;
+    pointer=event.pointerId;
+    begin=coord(event);
+    length=(axis==="x" ? button.clientWidth*.71 : button.clientHeight*.53) || 1;
+    progress=movement=0;
+    button.classList.add("dragging");
+    button.setPointerCapture(pointer);
+  });
+  button.addEventListener("pointermove",event=>{
+    if (event.pointerId!==pointer) return;
+    activity();
+    const delta=coord(event)-begin;
+    const next=clamp(delta/length);
+    movement=Math.max(movement,Math.abs(delta));
+    draw(next,progress,length);
+    progress=next;
+  });
+  const end=(event,canceled)=>{
+    if (event.pointerId!==pointer) return;
+    clean();
+    if (!canceled && movement<7) activate();
+    else release(progress,canceled);
+  };
+  button.addEventListener("pointerup",event=>end(event,false));
+  button.addEventListener("pointercancel",event=>end(event,true));
+  button.addEventListener("lostpointercapture",event=>end(event,true));
+  button.addEventListener("click",event=>{ if (event.detail===0 && accept()) activate(); });
+}
+function pullStyle(id,p) { $(id).style.setProperty("--pull",p); }
+function openEnvelope() {
+  if (state.opened) return;
+  state.opened=true;
+  state.sealProgress=1;
+  pullStyle("seal",1);
+  $("envelope").classList.add("opening");
+  audio.playTearFinish();
+  after(620,()=>go("console"));
+}
+drag($("seal"),"x",()=>!state.opened,(p,previous,length)=>{
+  if (state.opened) return;
+  state.sealProgress=p;
+  pullStyle("seal",p);
+  if (Math.floor(p*length/12)>Math.floor(previous*length/12)) audio.playTearTick(p);
+  if (p>=.85) openEnvelope();
+},p=>{
+  if (state.opened) return;
+  state.sealProgress=0;
+  pullStyle("seal",0);
+  if (p>0) {
+    audio.playElasticBack();
+    say("差一厘米就撕开啦，再往右拉一点点～",2300,false);
+  }
+},openEnvelope);
+
+const SVG="http://www.w3.org/2000/svg";
+for (let i=0; i<21; i++) {
+  const mark=document.createElementNS(SVG,"line");
+  const angle=(-78+i*7.8)*Math.PI/180;
+  const a=i%5===0 ? 100 : 107, b=114;
+  for (const [key,value] of Object.entries({
+    x1:180+Math.sin(angle)*a, x2:180+Math.sin(angle)*b,
+    y1:151-Math.cos(angle)*a, y2:151-Math.cos(angle)*b, "stroke-width":i%5===0 ? 1.9 : 1
+  })) mark.setAttribute(key,value);
+  $("dial-ticks").append(mark);
+}
+const switchMessages=[
+  "已暂停！今天的下课铃终于实打实算一次数了。",
+  "已休眠！今天不巡堂，专心当喜报主角。",
+  "警报解除一半——不过读喜报的核心句子，待会儿还得借您这双火眼金睛一用！"
+];
+function renderGauge() {
+  const active=state.switches.filter(Boolean).length;
+  const n=state.gaugeValue=[0,33,66,100][active];
+  $("needle").style.setProperty("--angle",String(-78+n*1.56)+"deg");
+  $("alert-value").value=n===0 ? "0% STANDBY" : n===100 ? "100% MAX" : String(n)+"%";
+  switches.forEach((button,i)=>{
+    button.setAttribute("aria-pressed",String(state.switches[i]));
+    button.lastElementChild.textContent=state.switches[i] ? "ON" : "OFF";
+  });
+  shown("console-ready",!active);
+}
+function printReceipt(message) {
+  text("receipt",message);
+  animate($("receipt"),"printing");
+  audio.playPaperSlide();
+}
+switches.forEach((button,i)=>{
+  function toggle() {
+    if (state.scene!=="console" || state.returning.has(i)) return;
+    if (state.switches[i]) {
+      state.switches[i]=false;
+      audio.playSwitchToggle(true);
+      renderGauge();
+      audio.playGaugeDrop(state.gaugeValue);
+      printReceipt(switchMessages[i]);
+      if (state.gaugeValue===0) animate($("console-ready"),"printing");
+    } else if (i<2) {
+      state.switches[i]=true;
+      state.returning.add(i);
+      audio.playSwitchToggle(false);
+      renderGauge();
+      printReceipt("哎呀，职业本能又偷偷开机了？不行，今天特批先歇一会儿！");
+      after(600,()=>{
+        state.switches[i]=false;
+        state.returning.delete(i);
+        renderGauge();
+        audio.playGaugeDrop(state.gaugeValue);
+      });
+    } else {
+      printReceipt(switchMessages[i]);
+    }
+  }
+  button.addEventListener("click",toggle);
+});
+$("to-gacha").addEventListener("click",()=>go("gacha"));
+
+const words=[
+  ["Attention, please.","课堂高能控场词·这句轻轻一响，全班瞬间自动静音。","今天这颗词先放进抽屉休假，只管舒舒服服收喜报！","再拉一次，还有两颗 ↓","cream"],
+  ["Take notes.","讲台条件反射词·粉笔微微一顿，台下立刻刷刷记笔记。","今天轮不到您替大家划重点啦——因为您本人就是今天学校喜报的绝对重点！","最后这颗颜色不太一样，拉下来看看 ↓","gold"],
+  ["Emerging","济南市“新锐班主任”市级人选名单·今日喜报核心词！","三颗词卡齐活！不过今天这则喜报该用哪个英语时态表述，还得请王老师亲自把把关～","","red"]
+];
+const stocks=all("[data-stock]");
+function leverReady() {
+  if (state.capsuleStage==="ready") return true;
+  if (["rolling","unopened","cracking"].includes(state.capsuleStage)) {
+    animate($("lever"),"wiggle");
+    say("槽里这颗还没敲开呢，先点它看看写了啥～");
+  }
+  return false;
+}
+function releaseCapsule() {
+  const i=state.capsuleIndex;
+  state.capsuleStage="rolling";
+  state.leverPull=0;
+  pullStyle("lever",0);
+  setShown(stocks[i],false);
+  $("capsule").className="capsule-out rolling "+words[i][4];
+  $("capsule").disabled=true;
+  shown("capsule",true);
+  text("lever-hint","轻点出蛋槽里的胶囊");
+  after(140,()=>audio.playCapsuleDrop());
+  after(520,()=>{
+    state.capsuleStage="unopened";
+    $("capsule").disabled=false;
+    $("capsule").focus({preventScroll:true});
+  });
+}
+function stepLever(p,from) {
+  state.leverPull=p;
+  pullStyle("lever",p);
+  if (p<from) return;
+  let count=0;
+  for (let step=1;step<=4;step++) {
+    if (from<step*.1875 && p>=step*.1875) audio.playLeverRatchet(step,count++*.038);
+  }
+}
+function tapLever() {
+  state.capsuleStage="pressing";
+  for (let n=1;n<=4;n++) after((n-1)*45,()=>stepLever(n/4,(n-1)/4));
+  after(195,releaseCapsule);
+}
+drag($("lever"),"y",leverReady,stepLever,(p,canceled)=>{
+  if (p>=.75 && !canceled) releaseCapsule();
+  else {
+    pullStyle("lever",0);
+    state.leverPull=0;
+    if (p>0) {
+      audio.playElasticBack();
+      say("再拉低一点，胶囊就滚出来啦 ↓",1850,false);
+    }
+  }
+},tapLever);
+$("capsule").addEventListener("click",()=>{
+  if (state.capsuleStage!=="unopened") return;
+  state.capsuleStage="cracking";
+  const i=state.capsuleIndex, [word,definition,aside,hint,tone]=words[i];
+  $("capsule").classList.add("cracked");
+  audio.playCapsuleCrack(i===2);
+  after(325,()=>{
+    state.capsuleIndex++;
+    state.capsuleStage=i===2 ? "done" : "ready";
+    shown("capsule",false);
+    text("word",word);
+    text("word-definition",definition);
+    text("word-aside",aside);
+    text("lever-hint",hint);
+    shown("word-edition",i===2);
+    $("word-card").dataset.tone=tone;
+    animate($("word-card"),"printing");
+    $("capsule-count").value=String(i+1)+" / 3";
+    all(".capsule-progress i").forEach((dot,j)=>dot.classList.toggle("full",j<=i));
+    shown("to-tense",i===2);
+    shown("lever-hint",i!==2);
+    $("lever").disabled=i===2;
+    $("lever").classList.toggle("last-capsule",i===1);
+  });
+});
+$("glass").addEventListener("click",()=>{
+  state.glassTaps=state.glassTaps.filter(t=>elapsed-t<1400);
+  state.glassTaps.push(elapsed);
+  if (state.glassTaps.length>=2) {
+    animate($("glass"),"jump");
+    joke("glass","别敲玻璃啦，限定红蛋马上就排到队啦！");
+  }
+});
+$("to-tense").addEventListener("click",()=>{
+  $("to-tense").disabled=true;
+  $("word-card").classList.add("promote");
+  after(330,()=>go("tense"));
+});
+
+function turnCard(i, value) {
+  state.flippedCards[i]=value;
+  const card=cards[i];
+  card.classList.toggle("turned",value);
+  card.setAttribute("aria-expanded",String(value));
+  card.querySelector(".index-face").setAttribute("aria-hidden",String(value));
+  card.querySelector(".index-back").setAttribute("aria-hidden",String(!value));
+}
+cards.forEach((button,i)=>button.addEventListener("click",()=>{
+  if (state.tenseSolved) return;
+  audio.playCardFlip();
+  if (i!==2) {
+    turnCard(1-i,false);
+    const value=!state.flippedCards[i];
+    turnCard(i,value);
+    if (value) audio.playWrongNudge(i);
+    return;
+  }
+  turnCard(0,false);
+  turnCard(1,false);
+  state.tenseSolved=true;
+  button.classList.add("correct");
+  cards.forEach(card=>card.setAttribute("aria-disabled","true"));
+  audio.playCorrectChime();
+  audio.playSplitFlapSequence();
+  const chunks=["IS","SA","IL","IN","G"];
+  flapCells.forEach((cell,j)=>{
+    after(90*j,()=>animate(cell,"flipping"));
+    after(90*j+108,()=>{cell.textContent=chunks[j];});
+  });
+  after(500,()=>{
+    $("flap").classList.add("solved");
+    text("flap-caption","IS SAILING · 正在启航！");
+    shown("tense-answer",true);
+  });
+}));
+$("to-bike").addEventListener("click",()=>go("bicycle"));
+
+const routeStops=[
+  [.25,"经过第1站【个人申报】·Initiative：稳稳迈出第一步，好风景都在前头。"],
+  [.55,"经过第2站【区县教体局和直属学校推荐】·Endorsement：日复一日的带班用心，身边人都看在眼里。"],
+  [.85,"经过第3站【市级专家评审入选】·Selection：层层评审脱颖而出，入选市级人选名单，真扎实！"]
+];
+const skyLines={
+  day:"切换【白天·Morning Breeze】·日光清朗，迎着晨风出发，心情大好！",
+  dusk:"切换【黄昏·Golden Dusk】·像傍晚下课后的温柔晚霞，路灯亮起，忙碌一天也有回响。",
+  night:"切换【夜晚·Starry Night】·繁星与暖灯相伴，致敬那些沉心教书育人的安静夜晚。"
+};
+const departure="出发！车筐里装好英文书、喜报卷轴和小帆旗——调调速度、按按铃、换换天色，一路骑去新锐渡口吧。";
+const arrival="抵达【新锐扬帆渡口】！走过三关历程，前方就是正式起航的地方啦。";
+const mileArt=routeStops.map((_,i)=>$("mile-"+i));
+const pins=all(".route-pin"), skies=all(".sky-switch [data-sky]");
+function move(id,x,y=0) { $(id).setAttribute("transform",`translate(${x.toFixed(2)} ${y.toFixed(2)})`); }
+function rotate(id,degrees) { $(id).setAttribute("transform",`rotate(${degrees.toFixed(2)})`); }
+function path(id,d) { $(id).setAttribute("d",d); }
+
+function knee(hx,hy,px,py,thigh,calf) {
+  const dx=px-hx, dy=py-hy;
+  const distance=Math.hypot(dx,dy) || .001;
+  const reach=clamp(distance,Math.abs(thigh-calf)+.001,thigh+calf-.001);
+  const along=(thigh*thigh-calf*calf+reach*reach)/(2*reach);
+  const bend=Math.sqrt(Math.max(0,thigh*thigh-along*along));
+  return [hx+(dx*along+dy*bend)/distance,hy+(dy*along-dx*bend)/distance];
+}
+function paintBike(velocity) {
+  const b=state.bike, p=b.progress;
+  move("far",-(b.distance*.18%360));
+  move("mid",-(b.distance*.50%360));
+  move("near",-(b.distance*1.00%360));
+  b.sign=-1;
+  routeStops.forEach(([at],i)=>{
+    const x=266+(at-p)*2150;
+    const visible=x>-65 && x<425;
+    setShown(mileArt[i],visible);
+    if (visible) move("mile-"+i,x,117);
+    if (x>=0 && x<=360) b.sign=i;
+  });
+  shown("gate",p>=.94);
+  if (p>=.94) move("gate",211+(1-p)*2330);
+  move("bike-figure",-121*Math.max(0,1-p/.055)**2+12*clamp((p-.94)/.06));
+  rotate("wheel-back",b.wheel);
+  rotate("wheel-front",b.wheel);
+  rotate("cranks",b.pedal*180/Math.PI);
+  const flow=clamp(velocity/2.3), bob=Math.sin(b.pedal*2)*2.2*clamp(velocity/.7);
+  move("rider-body",0,bob);
+  for (const side of ["far","near"]) {
+    const near=side==="near";
+    const theta=b.pedal+(near ? 0 : Math.PI);
+    const px=166+15*Math.cos(theta), py=281+15*Math.sin(theta);
+    const hx=near ? 153 : 149, hy=(near ? 215 : 213)+bob;
+    const [kx,ky]=knee(hx,hy,px,py-5,45,47);
+    const leg=`M${hx} ${hy}L${kx} ${ky} ${px} ${py-5}`;
+    path("leg-"+side,leg);
+    if (near) path("leg-seam",leg);
+    move("shoe-"+side,px,py);
+    move("pedal-"+side,px,py);
+  }
+  path("arm-far",`M185 ${173+bob}Q200 ${192+bob*.4} 207 200L230 214`);
+  path("arm-near",`M176 ${174+bob}Q186 ${193+bob*.4} 195 199L220 215`);
+  const sway=Math.sin(elapsed/1000*(3+flow*8)) * clamp(velocity/.25);
+  const tip=147-flow*74, drop=194-flow*38+sway*(2+flow*6);
+  path("scarf-tail",`M173 155C153 ${151+sway*2} ${tip+22} ${drop-17} ${tip} ${drop}l3 8Q${tip+31} ${drop-9} 173 164Z`);
+  path("scarf-stitch",`M172 159Q${tip+25} ${drop-9} ${tip+4} ${drop+4}`);
+  path("sail-flag",`M264 188Q${268+8*flow} ${189+sway*2} ${269+17*flow} ${208-14*flow+sway*2}L264 202Z`);
+  $("speed-wind").setAttribute("opacity",velocity>=1.6 ? String(.16+flow*.27) : "0");
+  if (elapsed>=b.blinkAt) {
+    b.blinkStart=elapsed;
+    b.blinkAt=elapsed+2800+Math.random()*1700;
+  }
+  const blink=clamp((elapsed-b.blinkStart)/126);
+  $("eye").setAttribute("ry",String(1.45-1.32*Math.sin(Math.PI*blink)));
+  const percent=Math.floor(p*100);
+  $("route-fill").style.transform="scaleX("+p+")";
+  if (percent!==b.percent) {
+    b.percent=percent;
+    $("route").setAttribute("aria-valuenow",String(percent));
+  }
+}
+function tickBike(ms) {
+  const b=state.bike;
+  let velocity=0;
+  if (b.playing && !b.arrived) {
+    velocity=b.speed;
+    b.progress=clamp(b.progress+ms/1000*.058*b.speed);
+    routeStops.forEach(([at,line],i)=>{
+      if (!b.passed[i] && b.progress>=at) {
+        b.passed[i]=true;
+        mileArt[i].classList.add("passed");
+        pins[i].classList.add("passed");
+        text("ride-caption",line);
+        audio.playMilestonePing(i);
+      }
+    });
+    if (elapsed>=b.pedalAt) {
+      b.pedalAt=elapsed+260/b.speed;
+      audio.playBikePedalTick(b.speed);
+    }
+    if (elapsed>=b.windAt) {
+      b.windAt=elapsed+95;
+      audio.updateBikeWind(b.speed);
+    }
+    const previousSlow=b.slow;
+    b.slow=b.speed===.2 ? b.slow+ms : 0;
+    if (previousSlow<4000 && b.slow>=4000) {
+      joke("slow","0.2×超级慢镜头！风景固然好看，滑块往右推一点，前面渡口还有好东西等您呢～");
+    }
+    if (b.progress===1) {
+      b.arrived=true;
+      b.playing=false;
+      audio.stopBikeWind();
+      audio.playBikeArrive();
+      $("gate").classList.add("lit");
+      $("speed").disabled=$("ride-toggle").disabled=true;
+      pins[3].classList.add("passed");
+      text("ride-toggle","已停靠");
+      text("ride-caption",arrival);
+      after(450,()=>shown("to-sail",true));
+    }
+  } else if (b.arrived && b.brake<450) {
+    b.brake+=ms;
+    velocity=b.speed*(1-clamp(b.brake/450))**2;
+  } else if (!b.arrived) {
+    const last=b.paused;
+    b.paused+=ms;
+    if (last<6000 && b.paused>=6000) {
+      $("ride-toggle").classList.add("waiting");
+      joke("pause","先停在路边喝口茶歇会儿？歇好了点‘继续’，新锐渡口就在前头～");
+    }
+  }
+  const dt=ms/1000;
+  b.distance+=velocity*dt*86;
+  b.wheel=(b.wheel+velocity*dt*236)%360;
+  b.pedal=(b.pedal+velocity*dt*4.8)%TAU;
+  paintBike(velocity);
+  if (bellUntil && elapsed>=bellUntil) {
+    shown("bell-bubble",false);
+    bellUntil=0;
+  }
+}
+$("ride-toggle").addEventListener("click",()=>{
+  const b=state.bike;
+  if (b.arrived) return;
+  b.playing=!b.playing;
+  b.paused=0;
+  $("ride-toggle").classList.remove("waiting");
+  text("ride-toggle",b.playing ? "暂停" : "继续");
+  if (!b.playing) audio.stopBikeWind();
+  else b.windAt=b.pedalAt=elapsed;
+});
+$("speed").addEventListener("input",event=>{
+  const b=state.bike, previousSpeed=b.speed;
+  b.speed=Number(event.currentTarget.value);
+  const value=b.speed.toFixed(1)+"×";
+  const tag=b.speed<=.5 ? "慢赏风景" : b.speed>=1.6 ? "疾风逐光" : "稳步前行";
+  const lines={
+    "慢赏风景":"平时上课带班节奏够紧啦，今天允许慢慢踩、吹吹风～",
+    "稳步前行":"Steady & Bright，不疾不徐，每一步都算数。",
+    "疾风逐光":"围巾和小帆旗都要拉成一条直线啦，好拉风！"
+  };
+  $("speed-output").value=tag+" · "+value;
+  $("speed").setAttribute("aria-valuetext",tag+" "+value);
+  text("ride-caption",tag+"档（"+value+"）·"+lines[tag]);
+  if (b.speed!==.2) b.slow=0;
+  if (b.speed===2.3 && previousSpeed!==2.3 && ++b.full>=2) {
+    joke("fast","2.3×满档冲刺！英语书和喜报已经在车筐里互相拉紧扶手啦！");
+  }
+  if (b.playing) audio.updateBikeWind(b.speed);
+  activity();
+});
+function recent(history) { return [...history.filter(t=>elapsed-t<3000),elapsed]; }
+$("ring").addEventListener("click",()=>{
+  const b=state.bike;
+  b.bells=recent(b.bells);
+  audio.playBikeBell();
+  animate($("bell-unit"),"ringing");
+  animate($("ring-waves"),"ringing");
+  shown("bell-bubble",true);
+  bellUntil=elapsed+1000;
+  if (b.sign>=0) {
+    animate(mileArt[b.sign],"ringing");
+    text("ride-caption","叮铃铃！路标为您放行，一路向光！");
+  } else if (b.arrived) text("ride-caption",arrival);
+  if (b.bells.length>=4) {
+    joke("many-bells","叮铃铃叮铃铃！全路段已经给王老师清空绿灯啦，铃铛都要按出火星子了～");
+  }
+});
+skies.forEach(button=>button.addEventListener("click",()=>{
+  const b=state.bike, mode=button.dataset.sky;
+  if (mode===b.sky) return;
+  $("bike-window").dataset.sky=b.sky=mode;
+  skies.forEach(key=>key.setAttribute("aria-pressed",String(key===button)));
+  text("ride-caption",skyLines[mode]);
+  audio.playSkySwitch(mode);
+  b.skies=recent(b.skies);
+  if (b.skies.length>=4) {
+    joke("many-skies","白天黄昏黑夜无缝连切——王老师您这是亲自掌管昼夜交替、日夜兼程呢！");
+  }
+}));
+$("to-sail").addEventListener("click",()=>{
+  $("to-sail").disabled=true;
+  $("bike-window").classList.add("approach");
+  after(380,()=>go("sail"));
+});
+
+const beaconKey=$("beacon-key");
+for (const [i,char] of Array.from("新锐扬帆，育人逐光。").entries()) {
+  const glyph=document.createElement("span");
+  glyph.style.setProperty("--i",i);
+  glyph.textContent=char;
+  glyph.setAttribute("aria-hidden","true");
+  $("oath").append(glyph);
+}
+function dockSail() {
+  if (state.sailStage!=="slide") return;
+  state.sailStage="docking";
+  state.sailProgress=1;
+  pullStyle("sail-track",1);
+  audio.updateSailWind(null,0);
+  audio.playMusicBoxNote(F.G5,.73,0,.52);
+  after(350,()=>{
+    state.sailStage="beacon";
+    shown("sail-track",false);
+    shown("beacon",true);
+    $("sail").classList.add("beacon-stage");
+    beaconKey.focus({preventScroll:true});
+  });
+}
+drag($("sail-track"),"x",()=>state.sailStage==="slide",(p,previous)=>{
+  if (state.sailStage!=="slide") return;
+  state.sailProgress=p;
+  pullStyle("sail-track",p);
+  audio.updateSailWind(p,Math.abs(p-previous)*8);
+  if (p>=.97) dockSail();
+},(p,canceled)=>{
+  if (state.sailStage!=="slide") return;
+  if (p>=.93 && !canceled) {
+    dockSail();
+    return;
+  }
+  state.sailProgress=0;
+  pullStyle("sail-track",0);
+  audio.updateSailWind(null,0);
+  if (p>0) {
+    audio.playElasticBack();
+    say("风帆才扬起一半，一口气推到最右边，直接起航～",2600,false);
+  }
+},dockSail);
+
+function ringProgress(p) {
+  state.holdProgress=p;
+  $("beacon-ring").setAttribute("stroke-dashoffset",String(100*(1-p)));
+}
+function beginHold(pointer=null) {
+  if (state.sailStage!=="beacon" || state.hold) return;
+  state.hold={pointer,start:elapsed,base:0,duration:pointer===null ? 700 : 1000};
+  audio.startBeaconCharge();
+}
+function releaseHold(event,canceled=false) {
+  const hold=state.hold;
+  if (!hold || hold.pointer!==event.pointerId) return;
+  const duration=elapsed-hold.start;
+  if (!canceled && duration<250) {
+    state.hold={pointer:null,start:elapsed,base:state.holdProgress,duration:700};
+  } else {
+    state.hold=null;
+    ringProgress(0);
+    audio.cancelBeaconCharge();
+  }
+}
+function lightBeacon() {
+  if (state.sailStage!=="beacon") return;
+  const pointer=state.hold?.pointer;
+  state.sailStage="lit";
+  state.hold=null;
+  if (pointer!=null && beaconKey.hasPointerCapture(pointer)) beaconKey.releasePointerCapture(pointer);
+  ringProgress(1);
+  audio.cancelBeaconCharge();
+  audio.playBeaconBloom();
+  $("beacon").classList.add("lit");
+  beaconKey.disabled=true;
+  shown("hold-instruction",false);
+  shown("oath",true);
+  after(1530,()=>go("musicbox"));
+}
+function tickBeacon() {
+  const hold=state.hold;
+  if (!hold) return;
+  const p=hold.base+(1-hold.base)*clamp((elapsed-hold.start)/hold.duration);
+  ringProgress(p);
+  audio.updateBeaconCharge(p);
+  if (p>=1) lightBeacon();
+}
+beaconKey.addEventListener("pointerdown",event=>{
+  if (event.button!==0 || state.hold || state.sailStage!=="beacon") return;
+  beaconKey.setPointerCapture(event.pointerId);
+  beginHold(event.pointerId);
+});
+beaconKey.addEventListener("pointerup",event=>releaseHold(event));
+beaconKey.addEventListener("pointercancel",event=>releaseHold(event,true));
+beaconKey.addEventListener("lostpointercapture",event=>releaseHold(event,true));
+beaconKey.addEventListener("click",event=>{ if (event.detail===0) beginHold(); });
+
+const comb=$("comb");
+const toothNotes=[F.C5,F.D5,F.E5,F.G5,F.A5];
+function beginUnroll() {
+  if (state.scene!=="musicbox" || !state.music.melodyPlayed) return;
+  go("transition");
+  after(1460,()=>go("finale"));
+}
+function pluck(i, delay=0) {
+  const m=state.music;
+  if (state.scene!=="musicbox") return;
+  m.energy=Math.min(1.3,m.energy+.62);
+  audio.playMusicBoxNote(toothNotes[i],.78,delay);
+  animate(teeth[i],"struck");
+  m.repeats=m.last===i ? m.repeats+1 : 1;
+  m.last=i;
+  if (m.repeats>3 && !m.melodyPlayed) {
+    joke("tooth","这根音齿音色很清亮吧？往旁边几根也划一划，就能奏出完整曲子啦～");
+  }
+  if (m.played.has(i)) return;
+  m.played.add(i);
+  teeth[i].classList.add("played");
+  teeth[i].setAttribute("aria-pressed","true");
+  const n=m.played.size;
+  const tickets=n===5 ? 3 : n>=4 ? 2 : n>=2 ? 1 : 0;
+  while (m.bookmarksShown<tickets) {
+    const ticket=bookmarks[m.bookmarksShown++];
+    ticket.classList.add("shown");
+    audio.playBookmarkSlide();
+  }
+  if (n===5 && !m.melodyPlayed) {
+    m.melodyPlayed=true;
+    m.began=elapsed+Math.round(delay*1000)+120;
+    shown("melody-note",true);
+    after(m.began-elapsed,()=>audio.playThemeMelody());
+    after(m.began-elapsed+3000,()=>shown("to-letter",true));
+    after(m.began-elapsed+5500,beginUnroll);
+  }
+}
+function toothAt(x) {
+  const first=teeth[0].getBoundingClientRect(), last=teeth[4].getBoundingClientRect();
+  if (x<first.left || x>last.right) return -1;
+  return Math.min(4,Math.floor((x-first.left)/(last.right-first.left)*5));
+}
+function clearCombPointer() {
+  const m=state.music, id=m.pointer;
+  m.pointer=null;
+  m.tooth=-1;
+  if (id!==null && comb.hasPointerCapture(id)) comb.releasePointerCapture(id);
+}
+comb.addEventListener("pointerdown",event=>{
+  if (event.button!==0 || state.music.pointer!==null) return;
+  const i=toothAt(event.clientX);
+  if (i<0) return;
+  state.music.pointer=event.pointerId;
+  state.music.tooth=i;
+  comb.setPointerCapture(event.pointerId);
+  pluck(i);
+});
+comb.addEventListener("pointermove",event=>{
+  const m=state.music;
+  if (event.pointerId!==m.pointer) return;
+  activity();
+  const i=toothAt(event.clientX), previous=m.tooth;
+  if (i<0 || i===previous) return;
+  const direction=i>previous ? 1 : -1;
+  for (let next=previous+direction; next!==i+direction; next+=direction) {
+    pluck(next,(Math.abs(next-previous)-1)*.035);
+  }
+  m.tooth=i;
+});
+for (const type of ["pointerup","pointercancel","lostpointercapture"]) {
+  comb.addEventListener(type,event=>{
+    if (event.pointerId===state.music.pointer) clearCombPointer();
+  });
+}
+teeth.forEach((tooth,i)=>tooth.addEventListener("click",event=>{
+  if (event.detail===0) pluck(i);
+}));
+$("to-letter").addEventListener("click",beginUnroll);
+
+const wave=$("wave"), dust=$("dust");
+const waveContext=wave.getContext("2d"), dustContext=dust.getContext("2d");
+const waveform=new Uint8Array(512);
+const sparks=Array.from({length:16},(_,i)=>({
+  x:(i*.6180339887+.19)%1, y:(i*.3819660113+.27)%1,
+  phase:i*1.74, radius:.65+(i%5)*.28, rate:.037+(i%4)*.011
+}));
+function fitCanvas(canvas, ctx) {
+  const w=canvas.clientWidth, h=canvas.clientHeight;
+  if (!ctx || !w || !h) return null;
+  const dpr=Math.min(devicePixelRatio || 1,2);
+  const px=Math.round(w*dpr), py=Math.round(h*dpr);
+  if (canvas.width!==px || canvas.height!==py) {
+    canvas.width=px;
+    canvas.height=py;
+  }
+  ctx.setTransform(px/w,0,0,py/h,0,0);
+  ctx.clearRect(0,0,w,h);
+  return [w,h];
+}
+function paintWave(ms) {
+  const size=fitCanvas(wave,waveContext);
+  if (!size) return;
+  const [w,h]=size, ctx=waveContext, m=state.music;
+  const playing=m.melodyPlayed && elapsed>=m.began && elapsed<m.began+5500;
+  const t=elapsed/1000;
+  m.energy*=Math.exp(-ms/540);
+  const energy=Math.min(1.25,m.energy+(playing ? .38+.17*Math.sin((elapsed-m.began)/78)**2 : 0));
+  const live=audio.ctx && !audio.isMuted && audio.analyser;
+  if (live) live.getByteTimeDomainData(waveform);
+  ctx.strokeStyle="#cca15e35";
+  ctx.lineWidth=1;
+  ctx.beginPath();
+  for (let i=1;i<12;i++) {
+    const x=w*i/12;
+    ctx.moveTo(x,h*.18);
+    ctx.lineTo(x,h*.82);
+  }
+  ctx.moveTo(0,h*.5);
+  ctx.lineTo(w,h*.5);
+  ctx.stroke();
+  for (let channel=0; channel<2; channel++) {
+    ctx.beginPath();
+    ctx.strokeStyle=channel ? "#ecc47a85" : "#ffe0a2";
+    ctx.lineWidth=channel ? 1 : 1.7;
+    ctx.shadowBlur=channel ? 0 : 7;
+    ctx.shadowColor="#f3be6d90";
+    for (let i=0;i<=144;i++) {
+      const x=i/144, envelope=Math.sin(Math.PI*x)**.75;
+      const a=Math.sin(x*TAU*(2.2+channel)-t*(3.4+channel));
+      const b=Math.sin(x*TAU*(5.7+channel)-t*5.2);
+      const simulated=(a+b*.33)*(2.4+energy*h*.21);
+      const sampled=live ? (waveform[Math.floor(x*(waveform.length-1))]-128)*h*.031 : 0;
+      const y=h*.5+envelope*(simulated+sampled);
+      if (i) ctx.lineTo(x*w,y);
+      else ctx.moveTo(0,y);
+    }
+    ctx.stroke();
+  }
+  ctx.shadowBlur=0;
+}
+function paintDust(ms) {
+  const size=fitCanvas(dust,dustContext);
+  if (!size) return;
+  const [w,h]=size, ctx=dustContext;
+  const folding=state.scene==="transition";
+  if (state.scene==="finale" || state.viewMode==="poster") return;
+  if (!reduced) dustPhase+=ms/1000;
+  for (let i=0;i<sparks.length;i++) {
+    const p=sparks[i];
+    const x=(p.x+.027*Math.sin(dustPhase+p.phase))*w;
+    const y=(1-((p.y+dustPhase*(folding?.24:p.rate))%1))*h;
+    ctx.globalAlpha=(folding?.46:.23)*(.61+.35*Math.sin(p.phase+dustPhase));
+    ctx.fillStyle=i%5===0 && !folding ? "#e78262" : "#f6d18c";
+    ctx.beginPath();
+    ctx.arc(x,y,p.radius*(folding ? 1.43 : 1),0,TAU);
+    ctx.fill();
+  }
+  ctx.globalAlpha=1;
+}
+
+$("stamp").addEventListener("click",()=>{
+  if (state.stamped) return;
+  state.stamped=true;
+  $("stamp").classList.add("stamped");
+  $("stamp").setAttribute("aria-label","已阅 · 逐光，印章已落下");
+  shown("stamp-text",false);
+  shown("stamp-art",true);
+  audio.playStamp();
+  say("盖章留念！这份喜报祝贺，由主角本人正式签收。",3000,false);
+});
+function openPoster() {
+  state.viewMode="poster";
+  stage.inert=$("toolbar").inert=true;
+  shown("bubble",false);
+  shown("poster-seal",state.stamped);
+  shown("poster-foil",!state.stamped);
+  shown("poster-tip",true);
+  shown("poster",true);
+  posterUntil=2200;
+  $("poster").focus({preventScroll:true});
+  audio.playPosterSwitch();
+}
+function closePoster() {
+  if (state.viewMode!=="poster") return;
+  state.viewMode="letter";
+  shown("poster",false);
+  stage.inert=$("toolbar").inert=false;
+  $("show-poster").focus({preventScroll:true});
+  activity();
+  audio.playPosterSwitch();
+}
+$("show-poster").addEventListener("click",openPoster);
+$("poster").addEventListener("click",closePoster);
+$("poster").addEventListener("keydown",event=>{
+  if (["Escape","Enter"," "].includes(event.key)) {
+    event.preventDefault();
+    closePoster();
+  }
+  if (event.key==="Tab") event.preventDefault();
+});
+$("replay").addEventListener("click",()=>{
+  if (audio.isMuted || !audio.ctx) {
+    say("点右上角的“声”，就能重听八音盒尾奏。",2300,false);
+    return;
+  }
+  audio.playThemeMelody();
+  say("五声已齐 · Five notes for a bright new chapter.",2400,false);
+});
+
+function reset() {
+  clearCombPointer();
+  const oldPointer=state.hold?.pointer;
+  state.hold=null;
+  if (oldPointer!=null && beaconKey.hasPointerCapture(oldPointer)) beaconKey.releasePointerCapture(oldPointer);
+  audio.stopAll();
+  state=fresh();
+  modalFrom=null;
+  blankTaps=[];
+  lastKnock=-Infinity;
+  bellUntil=posterUntil=0;
+  dustPhase=0;
+  stage.inert=$("toolbar").inert=false;
+  $("envelope").classList.remove("opening");
+  pullStyle("seal",0);
+  pullStyle("lever",0);
+  pullStyle("sail-track",0);
+  text("receipt","三枚开关待校准。");
+  renderGauge();
+  stocks.forEach(stock=>setShown(stock,true));
+  $("lever").disabled=false;
+  $("lever").classList.remove("last-capsule","wiggle");
+  $("capsule").className="capsule-out";
+  $("word-card").className="word-card";
+  delete $("word-card").dataset.tone;
+  text("word","抽一枚词卡");
+  text("word-definition","胶囊滚进槽后，轻点敲开。");
+  text("word-aside","");
+  text("lever-hint","下拉压杆，也可以轻点圆柄 ↓");
+  $("capsule-count").value="0 / 3";
+  all(".capsule-progress i").forEach(dot=>dot.classList.remove("full"));
+  $("to-tense").disabled=false;
+  turnCard(0,false);
+  turnCard(1,false);
+  cards.forEach(card=>card.removeAttribute("aria-disabled"));
+  cards[2].classList.remove("correct");
+  $("flap").classList.remove("solved");
+  flapCells.forEach((cell,i)=>{
+    cell.classList.remove("flipping");
+    cell.textContent=["EM","ER","GI","N","G"][i];
+  });
+  text("flap-caption",'"EMERGING" CLASS TEACHER');
+  $("bike-window").dataset.sky="day";
+  $("bike-window").classList.remove("approach");
+  skies.forEach(key=>key.setAttribute("aria-pressed",String(key.dataset.sky==="day")));
+  $("speed").value="1";
+  $("speed").setAttribute("aria-valuetext","稳步前行 1.0×");
+  $("speed-output").value="稳步前行 · 1.0×";
+  $("speed").disabled=$("ride-toggle").disabled=$("to-sail").disabled=false;
+  $("ride-toggle").classList.remove("waiting");
+  text("ride-toggle","暂停");
+  text("ride-caption",departure);
+  $("route").setAttribute("aria-valuenow","0");
+  $("route-fill").style.transform="scaleX(0)";
+  pins.forEach(pin=>pin.classList.remove("passed"));
+  mileArt.forEach(sign=>{sign.classList.remove("passed","ringing"); setShown(sign,false);});
+  $("gate").classList.remove("lit");
+  $("bell-unit").classList.remove("ringing");
+  $("ring-waves").classList.remove("ringing");
+  $("sail").classList.remove("beacon-stage");
+  $("beacon").classList.remove("lit");
+  beaconKey.disabled=false;
+  ringProgress(0);
+  teeth.forEach(key=>{
+    key.classList.remove("played","struck");
+    key.setAttribute("aria-pressed","false");
+  });
+  bookmarks.forEach(bookmark=>bookmark.classList.remove("shown"));
+  $("stamp").classList.remove("stamped");
+  $("stamp").setAttribute("aria-label","轻点落印：已阅 · 逐光");
+  for (const id of ["capsule","word-edition","to-tense","tense-answer","gate","bell-bubble","to-sail","beacon",
+    "oath","melody-note","to-letter","stamp-art","skip-modal","poster","poster-seal"]) shown(id,false);
+  for (const id of ["lever-hint","sail-track","hold-instruction","stamp-text","poster-foil"]) shown(id,true);
+  go("envelope");
+}
+$("restart").addEventListener("click",reset);
+
+function tick(now) {
+  if (document.hidden) {
+    raf=0;
+    return;
+  }
+  const ms=previous ? clamp(now-previous,0,50) : 0;
+  previous=now;
+  raf=requestAnimationFrame(tick);
+  if (state.viewMode==="poster") {
+    if (posterUntil>0) {
+      posterUntil-=ms;
+      if (posterUntil<=0) shown("poster-tip",false);
+    }
+  } else if (!modalFrom) {
+    elapsed+=ms;
+    while (jobs.length && jobs[0].time<=elapsed) jobs.shift().fn();
+    if (bubbleUntil && elapsed>=bubbleUntil) {
+      shown("bubble",false);
+      bubbleUntil=0;
+    }
+    if (elapsed-idleAt>=6000 && !device.classList.contains("idle")) {
+      device.classList.add("idle");
+      if (state.scene==="envelope" && !state.opened) say("放心撕，里面没有随堂小测，也没有值日表 ↓",3300,false);
+    }
+    if (state.scene==="bicycle") tickBike(ms);
+    if (state.scene==="sail") tickBeacon();
+    if (state.scene==="musicbox") paintWave(ms);
+  }
+  paintDust(ms);
+}
+function suspendPage() {
+  if (raf) cancelAnimationFrame(raf);
+  raf=previous=0;
+  audio.stopBikeWind();
+  audio.stopGroup("pedal");
+  audio.updateSailWind(null,0);
+  audio.cancelBeaconCharge();
+  if (state.hold?.pointer!=null) {
+    const id=state.hold.pointer;
+    state.hold=null;
+    ringProgress(0);
+    if (beaconKey.hasPointerCapture(id)) beaconKey.releasePointerCapture(id);
+  }
+  clearCombPointer();
+  dragCleanups.forEach(fn=>fn());
+  if (state.scene==="envelope" && !state.opened) pullStyle("seal",0);
+  if (state.scene==="gacha" && state.capsuleStage==="ready") pullStyle("lever",0);
+  if (state.scene==="sail" && state.sailStage==="slide") pullStyle("sail-track",0);
+  if (audio.ctx) audio.ctx.suspend().catch(()=>{});
+}
+function resumePage() {
+  if (document.hidden) return;
+  if (audio.ctx) audio.ctx.resume().catch(()=>{});
+  if (state.hold) audio.startBeaconCharge();
+  if (!raf) {
+    previous=0;
+    raf=requestAnimationFrame(tick);
+  }
+}
+document.addEventListener("visibilitychange",()=>document.hidden ? suspendPage() : resumePage());
+window.addEventListener("pagehide",suspendPage);
+window.addEventListener("pageshow",resumePage);
+
+reset();
+resumePage();
+</script>
+</body>
+</html>
